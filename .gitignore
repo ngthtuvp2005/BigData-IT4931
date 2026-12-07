@@ -1,0 +1,27 @@
+# Dữ liệu tải về và dữ liệu lớn (GH Archive, Parquet, Iceberg)
+data/
+*.json.gz
+*.parquet
+spark-warehouse/
+metastore_db/
+
+# Log: bỏ qua, trừ log thí nghiệm (là sản phẩm nộp)
+*.log
+!experiments/**/*.log
+
+# Bí mật và cấu hình máy cá nhân
+.env
+kubeconfig*
+*.kubeconfig
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
