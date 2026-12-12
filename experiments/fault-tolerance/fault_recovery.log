@@ -1,292 +1,686 @@
-﻿
-=== FAULT TOLERANCE RUN 1/3 (4 workers: 1 warmup + 1 fault-injected warm run) ===
-[inject] 2026-12-12 15:47:21 UTC | TRIGGER stageId=9 shuffleReadBytes=0 activeTasks=1
-pod "spark-worker-95dfb5c56-47g9v" force deleted from bigdata namespace
-
-[inject] Force-deleted pod: spark-worker-95dfb5c56-47g9v at 2026-12-12 15:47:21 UTC
-[inject] Replacement pod Ready in 2.46s
-kubectl : 26/12/12 15:45:06 INFO SparkContext: Running Spark version 3.5.4
-    + CategoryInfo          : NotSpecified: (26/12/12 15:45:...k version 3.5.4:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-26/12/12 15:45:06 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
-26/12/12 15:45:06 INFO SparkContext: Java version 11.0.25
-26/12/12 15:45:06 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java 
-classes where applicable
-26/12/12 15:45:07 INFO ResourceUtils: ==============================================================
-26/12/12 15:45:07 INFO ResourceUtils: No custom resources configured for spark.driver.
-26/12/12 15:45:07 INFO ResourceUtils: ==============================================================
-26/12/12 15:45:07 INFO SparkContext: Submitted application: Exp-fault-tolerance-w4
-26/12/12 15:45:07 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, 
-amount: 2, script: , vendor: , memory -> name: memory, amount: 1000, script: , vendor: , offHeap -> name: offHeap, 
-amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
-26/12/12 15:45:07 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
-26/12/12 15:45:07 INFO ResourceProfileManager: Added ResourceProfile id: 0
-26/12/12 15:45:08 INFO SecurityManager: Changing view acls to: spark
-26/12/12 15:45:08 INFO SecurityManager: Changing modify acls to: spark
-26/12/12 15:45:08 INFO SecurityManager: Changing view acls groups to: 
-26/12/12 15:45:08 INFO SecurityManager: Changing modify acls groups to: 
-26/12/12 15:45:08 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view 
-permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify 
-permissions: EMPTY
-26/12/12 15:45:09 INFO Utils: Successfully started service 'sparkDriver' on port 41541.
-26/12/12 15:45:09 INFO SparkEnv: Registering MapOutputTracker
-26/12/12 15:45:09 INFO SparkEnv: Registering BlockManagerMaster
-26/12/12 15:45:09 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting 
-topology information
-26/12/12 15:45:09 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
-26/12/12 15:45:09 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
-26/12/12 15:45:10 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-c059b491-7e19-4a4a-aba1-709ac48a0736
-26/12/12 15:45:10 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
-26/12/12 15:45:10 INFO SparkEnv: Registering OutputCommitCoordinator
-26/12/12 15:45:10 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
-26/12/12 15:45:11 INFO Utils: Successfully started service 'SparkUI' on port 4040.
-26/12/12 15:45:11 INFO StandaloneAppClient$ClientEndpoint: Connecting to master 
-spark://spark-master.bigdata.svc.cluster.local:7077...
-26/12/12 15:45:12 INFO TransportClientFactory: Successfully created connection to 
-spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 206 ms (0 ms spent in bootstraps)
-26/12/12 15:45:12 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261212154512-0004
-26/12/12 15:45:12 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212154512-0004/0 on 
-worker-20261212153740-10.244.1.12-34241 (10.244.1.12:34241) with 2 core(s)
-26/12/12 15:45:12 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212154512-0004/0 on hostPort 
-10.244.1.12:34241 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:45:12 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212154512-0004/1 on 
-worker-20261212150900-10.244.1.10-40843 (10.244.1.10:40843) with 2 core(s)
-26/12/12 15:45:12 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212154512-0004/1 on hostPort 
-10.244.1.10:40843 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:45:12 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212154512-0004/2 on 
-worker-20261212153740-10.244.1.13-41205 (10.244.1.13:41205) with 2 core(s)
-26/12/12 15:45:12 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212154512-0004/2 on hostPort 
-10.244.1.13:41205 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:45:12 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212154512-0004/3 on 
-worker-20261212152946-10.244.1.11-41267 (10.244.1.11:41267) with 2 core(s)
-26/12/12 15:45:12 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212154512-0004/3 on hostPort 
-10.244.1.11:41267 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:45:12 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' 
-on port 42225.
-26/12/12 15:45:12 INFO NettyBlockTransferService: Server created on 10.244.1.9:42225
-26/12/12 15:45:12 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication 
-policy
-26/12/12 15:45:13 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.9, 42225, None)
-26/12/12 15:45:13 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.9:42225 with 240.0 MiB RAM, 
-BlockManagerId(driver, 10.244.1.9, 42225, None)
-26/12/12 15:45:13 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.9, 42225, None)
-26/12/12 15:45:13 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.9, 42225, None)
-26/12/12 15:45:13 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212154512-0004/0 is now RUNNING
-26/12/12 15:45:13 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212154512-0004/2 is now RUNNING
-26/12/12 15:45:13 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212154512-0004/3 is now RUNNING
-26/12/12 15:45:13 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212154512-0004/1 is now RUNNING
-26/12/12 15:45:15 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached 
-minRegisteredResourcesRatio: 0.0
+=== Fault Tolerance Run 1 (2026-12-12 18:04:35 UTC) ===
+[inject] 2026-12-12 18:08:07 UTC | TRIGGER stageId=12 shuffleReadBytes=30542008 activeTasks=8 completeTasks=0
+[inject] 2026-12-12 18:08:07 UTC | Force-deleting worker pod spark-worker-95dfb5c56-f58gm
+[inject] 2026-12-12 18:08:12 UTC | Replacement pod spark-worker-95dfb5c56-wwjxz Ready in 3.80s
+26/12/12 18:04:53 INFO SparkContext: Running Spark version 3.5.4
+26/12/12 18:04:53 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/12 18:04:53 INFO SparkContext: Java version 11.0.25
+26/12/12 18:04:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 18:04:54 INFO ResourceUtils: ==============================================================
+26/12/12 18:04:54 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/12 18:04:54 INFO ResourceUtils: ==============================================================
+26/12/12 18:04:54 INFO SparkContext: Submitted application: Exp-fault-tolerance-w4
+26/12/12 18:04:54 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1000, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/12 18:04:54 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/12 18:04:54 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/12 18:04:55 INFO SecurityManager: Changing view acls to: spark
+26/12/12 18:04:55 INFO SecurityManager: Changing modify acls to: spark
+26/12/12 18:04:55 INFO SecurityManager: Changing view acls groups to: 
+26/12/12 18:04:55 INFO SecurityManager: Changing modify acls groups to: 
+26/12/12 18:04:55 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/12 18:04:56 INFO Utils: Successfully started service 'sparkDriver' on port 33941.
+26/12/12 18:04:56 INFO SparkEnv: Registering MapOutputTracker
+26/12/12 18:04:57 INFO SparkEnv: Registering BlockManagerMaster
+26/12/12 18:04:57 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/12 18:04:57 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/12 18:04:57 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/12 18:04:57 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-9a1a1ae1-d1fc-42e6-99b5-1bdbe8f4afcb
+26/12/12 18:04:57 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
+26/12/12 18:04:57 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/12 18:04:58 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/12 18:04:58 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/12 18:04:59 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master.bigdata.svc.cluster.local:7077...
+26/12/12 18:04:59 INFO TransportClientFactory: Successfully created connection to spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 100 ms (0 ms spent in bootstraps)
+26/12/12 18:05:00 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261212180500-0000
+26/12/12 18:05:00 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42141.
+26/12/12 18:05:00 INFO NettyBlockTransferService: Server created on 10.244.1.4:42141
+26/12/12 18:05:00 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/12 18:05:01 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.4, 42141, None)
+26/12/12 18:05:01 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.4:42141 with 240.0 MiB RAM, BlockManagerId(driver, 10.244.1.4, 42141, None)
+26/12/12 18:05:01 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.4, 42141, None)
+26/12/12 18:05:01 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.4, 42141, None)
+26/12/12 18:05:01 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212180500-0000/0 on worker-20261212180444-10.244.1.11-40857 (10.244.1.11:40857) with 2 core(s)
+26/12/12 18:05:01 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212180500-0000/0 on hostPort 10.244.1.11:40857 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:05:01 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212180500-0000/1 on worker-20261212180444-10.244.1.14-36605 (10.244.1.14:36605) with 2 core(s)
+26/12/12 18:05:01 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212180500-0000/1 on hostPort 10.244.1.14:36605 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:05:01 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212180500-0000/2 on worker-20261212180444-10.244.1.13-38405 (10.244.1.13:38405) with 2 core(s)
+26/12/12 18:05:01 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212180500-0000/2 on hostPort 10.244.1.13:38405 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:05:01 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212180500-0000/3 on worker-20261212180444-10.244.1.12-45695 (10.244.1.12:45695) with 2 core(s)
+26/12/12 18:05:01 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212180500-0000/3 on hostPort 10.244.1.12:45695 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:05:01 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212180500-0000/0 is now RUNNING
+26/12/12 18:05:01 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212180500-0000/2 is now RUNNING
+26/12/12 18:05:01 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212180500-0000/3 is now RUNNING
+26/12/12 18:05:01 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212180500-0000/1 is now RUNNING
+26/12/12 18:05:02 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
 [exp] Running fault-tolerance with workers=4, warmup=1, runs=1
-  [warmup 1/1] 102.753s
-26/12/12 15:47:23 ERROR TransportClient: Failed to send RPC RPC 9014943892692115548 to /10.244.1.12:60068: 
-io.netty.channel.StacklessClosedChannelException
-io.netty.channel.StacklessClosedChannelException
-	at io.netty.channel.AbstractChannel$AbstractUnsafe.write(Object, ChannelPromise)(Unknown Source)
-26/12/12 15:47:23 WARN BlockManagerMasterEndpoint: Error trying to remove broadcast 5 from block manager 
-BlockManagerId(0, 10.244.1.12, 32839, None)
-java.io.IOException: Failed to send RPC RPC 9014943892692115548 to /10.244.1.12:60068: 
-io.netty.channel.StacklessClosedChannelException
-	at org.apache.spark.network.client.TransportClient$RpcChannelListener.handleFailure(TransportClient.java:395)
-	at org.apache.spark.network.client.TransportClient$StdChannelListener.operationComplete(TransportClient.java:372)
-	at io.netty.util.concurrent.DefaultPromise.notifyListener0(DefaultPromise.java:590)
-	at io.netty.util.concurrent.DefaultPromise.notifyListenersNow(DefaultPromise.java:557)
-	at io.netty.util.concurrent.DefaultPromise.notifyListeners(DefaultPromise.java:492)
-	at io.netty.util.concurrent.DefaultPromise.setValue0(DefaultPromise.java:636)
-	at io.netty.util.concurrent.DefaultPromise.setFailure0(DefaultPromise.java:629)
-	at io.netty.util.concurrent.DefaultPromise.tryFailure(DefaultPromise.java:118)
-	at io.netty.channel.AbstractChannel$AbstractUnsafe.safeSetFailure(AbstractChannel.java:999)
-	at io.netty.channel.AbstractChannel$AbstractUnsafe.write(AbstractChannel.java:860)
-	at io.netty.channel.DefaultChannelPipeline$HeadContext.write(DefaultChannelPipeline.java:1367)
-	at io.netty.channel.AbstractChannelHandlerContext.invokeWrite0(AbstractChannelHandlerContext.java:877)
-	at io.netty.channel.AbstractChannelHandlerContext.invokeWriteAndFlush(AbstractChannelHandlerContext.java:940)
-	at io.netty.channel.AbstractChannelHandlerContext$WriteTask.run(AbstractChannelHandlerContext.java:1247)
-	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:174)
-	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:167)
-	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:470)
-	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:569)
-	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
-	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
-	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+  [warmup 1/1] 109.496s
+26/12/12 18:08:12 ERROR TaskSchedulerImpl: Lost executor 1 on 10.244.1.14: worker lost: 10.244.1.14:36605 got disassociated
+26/12/12 18:10:41 WARN TaskSetManager: Lost task 8.0 in stage 12.0 (TID 89) (10.244.1.11 executor 0): FetchFailed(BlockManagerId(1, 10.244.1.14, 37165, None), shuffleId=3, mapIndex=2, mapId=51, reduceId=192, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
 	at java.base/java.lang.Thread.run(Unknown Source)
-Caused by: io.netty.channel.StacklessClosedChannelException
-	at io.netty.channel.AbstractChannel$AbstractUnsafe.write(Object, ChannelPromise)(Unknown Source)
-26/12/12 15:47:23 ERROR TaskSchedulerImpl: Lost executor 0 on 10.244.1.12: Worker shutting down
-    run 1/1: 88.65s
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 1), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+26/12/12 18:10:42 WARN TaskSetManager: Lost task 6.1 in stage 12.0 (TID 88) (10.244.1.12 executor 3): FetchFailed(BlockManagerId(1, 10.244.1.14, 37165, None), shuffleId=3, mapIndex=2, mapId=51, reduceId=144, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 1), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+26/12/12 18:10:46 WARN TaskSetManager: Lost task 2.1 in stage 12.0 (TID 87) (10.244.1.12 executor 3): FetchFailed(BlockManagerId(1, 10.244.1.14, 37165, None), shuffleId=3, mapIndex=12, mapId=61, reduceId=67, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 1), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+    run 1/1: 263.007s
 [exp] Wrote /tmp/exp_out/fault-tolerance_w4.json
 
-=== FAULT TOLERANCE RUN 2/3 (4 workers: 1 warmup + 1 fault-injected warm run) ===
-[inject] 2026-12-12 15:51:29 UTC | TRIGGER stageId=9 shuffleReadBytes=0 activeTasks=1
-pod "spark-worker-95dfb5c56-jlnc6" force deleted from bigdata namespace
-
-[inject] Force-deleted pod: spark-worker-95dfb5c56-jlnc6 at 2026-12-12 15:51:29 UTC
-[inject] Replacement pod Ready in 1.92s
-kubectl : 26/12/12 15:49:13 INFO SparkContext: Running Spark version 3.5.4
-    + CategoryInfo          : NotSpecified: (26/12/12 15:49:...k version 3.5.4:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-26/12/12 15:49:13 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
-26/12/12 15:49:13 INFO SparkContext: Java version 11.0.25
-26/12/12 15:49:14 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java 
-classes where applicable
-26/12/12 15:49:14 INFO ResourceUtils: ==============================================================
-26/12/12 15:49:14 INFO ResourceUtils: No custom resources configured for spark.driver.
-26/12/12 15:49:14 INFO ResourceUtils: ==============================================================
-26/12/12 15:49:14 INFO SparkContext: Submitted application: Exp-fault-tolerance-w4
-26/12/12 15:49:14 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, 
-amount: 2, script: , vendor: , memory -> name: memory, amount: 1000, script: , vendor: , offHeap -> name: offHeap, 
-amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
-26/12/12 15:49:14 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
-26/12/12 15:49:14 INFO ResourceProfileManager: Added ResourceProfile id: 0
-26/12/12 15:49:15 INFO SecurityManager: Changing view acls to: spark
-26/12/12 15:49:15 INFO SecurityManager: Changing modify acls to: spark
-26/12/12 15:49:15 INFO SecurityManager: Changing view acls groups to: 
-26/12/12 15:49:15 INFO SecurityManager: Changing modify acls groups to: 
-26/12/12 15:49:15 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view 
-permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify 
-permissions: EMPTY
-26/12/12 15:49:16 INFO Utils: Successfully started service 'sparkDriver' on port 42239.
-26/12/12 15:49:16 INFO SparkEnv: Registering MapOutputTracker
-26/12/12 15:49:16 INFO SparkEnv: Registering BlockManagerMaster
-26/12/12 15:49:17 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting 
-topology information
-26/12/12 15:49:17 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
-26/12/12 15:49:17 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
-26/12/12 15:49:17 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-475d8d95-1af8-4ec5-9ede-47c5e714f5c1
-26/12/12 15:49:17 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
-26/12/12 15:49:17 INFO SparkEnv: Registering OutputCommitCoordinator
-26/12/12 15:49:18 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
-26/12/12 15:49:18 INFO Utils: Successfully started service 'SparkUI' on port 4040.
-26/12/12 15:49:20 INFO StandaloneAppClient$ClientEndpoint: Connecting to master 
-spark://spark-master.bigdata.svc.cluster.local:7077...
-26/12/12 15:49:20 INFO TransportClientFactory: Successfully created connection to 
-spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 311 ms (0 ms spent in bootstraps)
-26/12/12 15:49:21 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261212154921-0005
-26/12/12 15:49:21 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' 
-on port 37507.
-26/12/12 15:49:21 INFO NettyBlockTransferService: Server created on 10.244.1.9:37507
-26/12/12 15:49:21 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212154921-0005/0 on 
-worker-20261212150900-10.244.1.10-40843 (10.244.1.10:40843) with 2 core(s)
-26/12/12 15:49:21 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication 
-policy
-26/12/12 15:49:21 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212154921-0005/0 on hostPort 
-10.244.1.10:40843 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:49:21 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212154921-0005/1 on 
-worker-20261212154734-10.244.1.14-36175 (10.244.1.14:36175) with 2 core(s)
-26/12/12 15:49:21 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212154921-0005/1 on hostPort 
-10.244.1.14:36175 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:49:21 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212154921-0005/2 on 
-worker-20261212153740-10.244.1.13-41205 (10.244.1.13:41205) with 2 core(s)
-26/12/12 15:49:21 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212154921-0005/2 on hostPort 
-10.244.1.13:41205 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:49:21 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212154921-0005/3 on 
-worker-20261212152946-10.244.1.11-41267 (10.244.1.11:41267) with 2 core(s)
-26/12/12 15:49:21 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212154921-0005/3 on hostPort 
-10.244.1.11:41267 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:49:21 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.9, 37507, None)
-26/12/12 15:49:21 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.9:37507 with 240.0 MiB RAM, 
-BlockManagerId(driver, 10.244.1.9, 37507, None)
-26/12/12 15:49:21 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.9, 37507, None)
-26/12/12 15:49:21 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212154921-0005/1 is now RUNNING
-26/12/12 15:49:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212154921-0005/0 is now RUNNING
-26/12/12 15:49:22 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.9, 37507, None)
-26/12/12 15:49:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212154921-0005/3 is now RUNNING
-26/12/12 15:49:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212154921-0005/2 is now RUNNING
-26/12/12 15:49:23 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached 
-minRegisteredResourcesRatio: 0.0
+=== Fault Tolerance Run 2 (2026-12-12 18:11:49 UTC) ===
+[inject] 2026-12-12 18:15:12 UTC | TRIGGER stageId=12 shuffleReadBytes=47066045 activeTasks=8 completeTasks=0
+[inject] 2026-12-12 18:15:12 UTC | Force-deleting worker pod spark-worker-95dfb5c56-m5jdx
+[inject] 2026-12-12 18:15:15 UTC | Replacement pod spark-worker-95dfb5c56-dzwsh Ready in 3.09s
+26/12/12 18:12:05 INFO SparkContext: Running Spark version 3.5.4
+26/12/12 18:12:05 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/12 18:12:05 INFO SparkContext: Java version 11.0.25
+26/12/12 18:12:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 18:12:06 INFO ResourceUtils: ==============================================================
+26/12/12 18:12:06 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/12 18:12:06 INFO ResourceUtils: ==============================================================
+26/12/12 18:12:06 INFO SparkContext: Submitted application: Exp-fault-tolerance-w4
+26/12/12 18:12:06 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1000, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/12 18:12:06 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/12 18:12:06 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/12 18:12:06 INFO SecurityManager: Changing view acls to: spark
+26/12/12 18:12:06 INFO SecurityManager: Changing modify acls to: spark
+26/12/12 18:12:06 INFO SecurityManager: Changing view acls groups to: 
+26/12/12 18:12:06 INFO SecurityManager: Changing modify acls groups to: 
+26/12/12 18:12:06 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/12 18:12:08 INFO Utils: Successfully started service 'sparkDriver' on port 37103.
+26/12/12 18:12:08 INFO SparkEnv: Registering MapOutputTracker
+26/12/12 18:12:08 INFO SparkEnv: Registering BlockManagerMaster
+26/12/12 18:12:08 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/12 18:12:08 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/12 18:12:08 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/12 18:12:08 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-f11be07a-0d55-49fb-a56b-b0683b518e34
+26/12/12 18:12:08 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
+26/12/12 18:12:08 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/12 18:12:09 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/12 18:12:09 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/12 18:12:10 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master.bigdata.svc.cluster.local:7077...
+26/12/12 18:12:10 INFO TransportClientFactory: Successfully created connection to spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 94 ms (0 ms spent in bootstraps)
+26/12/12 18:12:11 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261212181211-0001
+26/12/12 18:12:11 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212181211-0001/0 on worker-20261212180824-10.244.1.15-43327 (10.244.1.15:43327) with 2 core(s)
+26/12/12 18:12:11 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212181211-0001/0 on hostPort 10.244.1.15:43327 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:12:11 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212181211-0001/1 on worker-20261212180444-10.244.1.11-40857 (10.244.1.11:40857) with 2 core(s)
+26/12/12 18:12:11 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212181211-0001/1 on hostPort 10.244.1.11:40857 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:12:11 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212181211-0001/2 on worker-20261212180444-10.244.1.13-38405 (10.244.1.13:38405) with 2 core(s)
+26/12/12 18:12:11 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212181211-0001/2 on hostPort 10.244.1.13:38405 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:12:11 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212181211-0001/3 on worker-20261212180444-10.244.1.12-45695 (10.244.1.12:45695) with 2 core(s)
+26/12/12 18:12:11 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212181211-0001/3 on hostPort 10.244.1.12:45695 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:12:11 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34213.
+26/12/12 18:12:11 INFO NettyBlockTransferService: Server created on 10.244.1.4:34213
+26/12/12 18:12:11 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/12 18:12:11 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.4, 34213, None)
+26/12/12 18:12:11 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.4:34213 with 240.0 MiB RAM, BlockManagerId(driver, 10.244.1.4, 34213, None)
+26/12/12 18:12:11 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.4, 34213, None)
+26/12/12 18:12:11 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.4, 34213, None)
+26/12/12 18:12:11 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212181211-0001/0 is now RUNNING
+26/12/12 18:12:11 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212181211-0001/1 is now RUNNING
+26/12/12 18:12:11 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212181211-0001/3 is now RUNNING
+26/12/12 18:12:11 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212181211-0001/2 is now RUNNING
+26/12/12 18:12:13 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
 [exp] Running fault-tolerance with workers=4, warmup=1, runs=1
-26/12/12 15:51:31 ERROR TaskSchedulerImpl: Lost executor 2 on 10.244.1.13: Worker shutting down
-  [warmup 1/1] 103.830s
-    run 1/1: 75.558s
+  [warmup 1/1] 108.079s
+26/12/12 18:15:14 ERROR TaskSchedulerImpl: Lost executor 2 on 10.244.1.13: Worker shutting down
+26/12/12 18:15:15 WARN TaskSetManager: Lost task 6.0 in stage 12.0 (TID 85) (10.244.1.13 executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Worker shutting down
+26/12/12 18:15:15 WARN TaskSetManager: Lost task 2.0 in stage 12.0 (TID 81) (10.244.1.13 executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Worker shutting down
+26/12/12 18:17:43 WARN TaskSetManager: Lost task 6.1 in stage 12.0 (TID 88) (10.244.1.15 executor 0): FetchFailed(BlockManagerId(2, 10.244.1.13, 39185, None), shuffleId=3, mapIndex=0, mapId=49, reduceId=144, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 2), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+26/12/12 18:17:43 WARN TaskSetManager: Lost task 2.1 in stage 12.0 (TID 87) (10.244.1.15 executor 0): FetchFailed(BlockManagerId(2, 10.244.1.13, 39185, None), shuffleId=3, mapIndex=14, mapId=63, reduceId=63, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 2), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+26/12/12 18:17:44 WARN TaskSetManager: Lost task 8.0 in stage 12.0 (TID 89) (10.244.1.11 executor 1): FetchFailed(BlockManagerId(2, 10.244.1.13, 39185, None), shuffleId=3, mapIndex=0, mapId=49, reduceId=192, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 2), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+    run 1/1: 260.928s
 [exp] Wrote /tmp/exp_out/fault-tolerance_w4.json
 
-=== FAULT TOLERANCE RUN 3/3 (4 workers: 1 warmup + 1 fault-injected warm run) ===
-[inject] 2026-12-12 15:55:30 UTC | TRIGGER stageId=10 shuffleReadBytes=0 activeTasks=1
-pod "spark-worker-95dfb5c56-fsv4t" force deleted from bigdata namespace
-
-[inject] Force-deleted pod: spark-worker-95dfb5c56-fsv4t at 2026-12-12 15:55:30 UTC
-[inject] Replacement pod Ready in 2.65s
-kubectl : 26/12/12 15:53:12 INFO SparkContext: Running Spark version 3.5.4
-    + CategoryInfo          : NotSpecified: (26/12/12 15:53:...k version 3.5.4:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-26/12/12 15:53:12 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
-26/12/12 15:53:12 INFO SparkContext: Java version 11.0.25
-26/12/12 15:53:12 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java 
-classes where applicable
-26/12/12 15:53:13 INFO ResourceUtils: ==============================================================
-26/12/12 15:53:13 INFO ResourceUtils: No custom resources configured for spark.driver.
-26/12/12 15:53:13 INFO ResourceUtils: ==============================================================
-26/12/12 15:53:13 INFO SparkContext: Submitted application: Exp-fault-tolerance-w4
-26/12/12 15:53:13 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, 
-amount: 2, script: , vendor: , memory -> name: memory, amount: 1000, script: , vendor: , offHeap -> name: offHeap, 
-amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
-26/12/12 15:53:13 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
-26/12/12 15:53:13 INFO ResourceProfileManager: Added ResourceProfile id: 0
-26/12/12 15:53:13 INFO SecurityManager: Changing view acls to: spark
-26/12/12 15:53:13 INFO SecurityManager: Changing modify acls to: spark
-26/12/12 15:53:13 INFO SecurityManager: Changing view acls groups to: 
-26/12/12 15:53:13 INFO SecurityManager: Changing modify acls groups to: 
-26/12/12 15:53:13 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view 
-permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify 
-permissions: EMPTY
-26/12/12 15:53:15 INFO Utils: Successfully started service 'sparkDriver' on port 45601.
-26/12/12 15:53:15 INFO SparkEnv: Registering MapOutputTracker
-26/12/12 15:53:15 INFO SparkEnv: Registering BlockManagerMaster
-26/12/12 15:53:15 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting 
-topology information
-26/12/12 15:53:15 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
-26/12/12 15:53:15 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
-26/12/12 15:53:15 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-85173315-7fd1-4dad-abcd-537e0e19b209
-26/12/12 15:53:15 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
-26/12/12 15:53:15 INFO SparkEnv: Registering OutputCommitCoordinator
-26/12/12 15:53:16 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
-26/12/12 15:53:17 INFO Utils: Successfully started service 'SparkUI' on port 4040.
-26/12/12 15:53:17 INFO StandaloneAppClient$ClientEndpoint: Connecting to master 
-spark://spark-master.bigdata.svc.cluster.local:7077...
-26/12/12 15:53:18 INFO TransportClientFactory: Successfully created connection to 
-spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 85 ms (0 ms spent in bootstraps)
-26/12/12 15:53:18 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261212155318-0006
-26/12/12 15:53:18 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212155318-0006/0 on 
-worker-20261212150900-10.244.1.10-40843 (10.244.1.10:40843) with 2 core(s)
-26/12/12 15:53:18 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212155318-0006/0 on hostPort 
-10.244.1.10:40843 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:53:18 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212155318-0006/1 on 
-worker-20261212154734-10.244.1.14-36175 (10.244.1.14:36175) with 2 core(s)
-26/12/12 15:53:18 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212155318-0006/1 on hostPort 
-10.244.1.14:36175 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:53:18 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212155318-0006/2 on 
-worker-20261212152946-10.244.1.11-41267 (10.244.1.11:41267) with 2 core(s)
-26/12/12 15:53:18 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212155318-0006/2 on hostPort 
-10.244.1.11:41267 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:53:18 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212155318-0006/3 on 
-worker-20261212155139-10.244.1.15-40989 (10.244.1.15:40989) with 2 core(s)
-26/12/12 15:53:18 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212155318-0006/3 on hostPort 
-10.244.1.15:40989 with 2 core(s), 1000.0 MiB RAM
-26/12/12 15:53:19 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' 
-on port 38887.
-26/12/12 15:53:19 INFO NettyBlockTransferService: Server created on 10.244.1.9:38887
-26/12/12 15:53:19 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication 
-policy
-26/12/12 15:53:19 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.9, 38887, None)
-26/12/12 15:53:19 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212155318-0006/3 is now RUNNING
-26/12/12 15:53:19 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212155318-0006/1 is now RUNNING
-26/12/12 15:53:19 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.9:38887 with 240.0 MiB RAM, 
-BlockManagerId(driver, 10.244.1.9, 38887, None)
-26/12/12 15:53:19 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212155318-0006/0 is now RUNNING
-26/12/12 15:53:19 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212155318-0006/2 is now RUNNING
-26/12/12 15:53:19 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.9, 38887, None)
-26/12/12 15:53:19 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.9, 38887, None)
-26/12/12 15:53:20 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached 
-minRegisteredResourcesRatio: 0.0
+=== Fault Tolerance Run 3 (2026-12-12 18:18:41 UTC) ===
+[inject] 2026-12-12 18:22:13 UTC | TRIGGER stageId=12 shuffleReadBytes=67271144 activeTasks=8 completeTasks=0
+[inject] 2026-12-12 18:22:13 UTC | Force-deleting worker pod spark-worker-95dfb5c56-wwjxz
+[inject] 2026-12-12 18:22:20 UTC | Replacement pod spark-worker-95dfb5c56-ncpv2 Ready in 5.21s
+26/12/12 18:18:58 INFO SparkContext: Running Spark version 3.5.4
+26/12/12 18:18:58 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/12 18:18:58 INFO SparkContext: Java version 11.0.25
+26/12/12 18:18:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 18:18:59 INFO ResourceUtils: ==============================================================
+26/12/12 18:18:59 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/12 18:18:59 INFO ResourceUtils: ==============================================================
+26/12/12 18:18:59 INFO SparkContext: Submitted application: Exp-fault-tolerance-w4
+26/12/12 18:19:00 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1000, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/12 18:19:00 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/12 18:19:00 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/12 18:19:00 INFO SecurityManager: Changing view acls to: spark
+26/12/12 18:19:00 INFO SecurityManager: Changing modify acls to: spark
+26/12/12 18:19:00 INFO SecurityManager: Changing view acls groups to: 
+26/12/12 18:19:00 INFO SecurityManager: Changing modify acls groups to: 
+26/12/12 18:19:00 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/12 18:19:02 INFO Utils: Successfully started service 'sparkDriver' on port 46403.
+26/12/12 18:19:02 INFO SparkEnv: Registering MapOutputTracker
+26/12/12 18:19:03 INFO SparkEnv: Registering BlockManagerMaster
+26/12/12 18:19:03 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/12 18:19:03 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/12 18:19:03 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/12 18:19:03 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-d4849649-ee55-4abc-8773-a722e774baae
+26/12/12 18:19:03 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
+26/12/12 18:19:03 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/12 18:19:04 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/12 18:19:04 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/12 18:19:05 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master.bigdata.svc.cluster.local:7077...
+26/12/12 18:19:05 INFO TransportClientFactory: Successfully created connection to spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 99 ms (0 ms spent in bootstraps)
+26/12/12 18:19:06 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261212181906-0002
+26/12/12 18:19:06 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212181906-0002/0 on worker-20261212180824-10.244.1.15-43327 (10.244.1.15:43327) with 2 core(s)
+26/12/12 18:19:06 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212181906-0002/0 on hostPort 10.244.1.15:43327 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:19:06 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212181906-0002/1 on worker-20261212180444-10.244.1.11-40857 (10.244.1.11:40857) with 2 core(s)
+26/12/12 18:19:06 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212181906-0002/1 on hostPort 10.244.1.11:40857 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:19:06 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212181906-0002/2 on worker-20261212180444-10.244.1.12-45695 (10.244.1.12:45695) with 2 core(s)
+26/12/12 18:19:06 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212181906-0002/2 on hostPort 10.244.1.12:45695 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:19:06 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212181906-0002/3 on worker-20261212181527-10.244.1.16-40305 (10.244.1.16:40305) with 2 core(s)
+26/12/12 18:19:06 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212181906-0002/3 on hostPort 10.244.1.16:40305 with 2 core(s), 1000.0 MiB RAM
+26/12/12 18:19:06 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39531.
+26/12/12 18:19:06 INFO NettyBlockTransferService: Server created on 10.244.1.4:39531
+26/12/12 18:19:06 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/12 18:19:06 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.4, 39531, None)
+26/12/12 18:19:06 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.4:39531 with 240.0 MiB RAM, BlockManagerId(driver, 10.244.1.4, 39531, None)
+26/12/12 18:19:06 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.4, 39531, None)
+26/12/12 18:19:06 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.4, 39531, None)
+26/12/12 18:19:06 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212181906-0002/3 is now RUNNING
+26/12/12 18:19:06 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212181906-0002/0 is now RUNNING
+26/12/12 18:19:06 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212181906-0002/1 is now RUNNING
+26/12/12 18:19:06 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212181906-0002/2 is now RUNNING
+26/12/12 18:19:08 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
 [exp] Running fault-tolerance with workers=4, warmup=1, runs=1
-  [warmup 1/1] 101.333s
-26/12/12 15:55:33 ERROR TaskSchedulerImpl: Lost executor 3 on 10.244.1.15: Worker shutting down
-26/12/12 15:55:33 WARN TaskSetManager: Lost task 7.0 in stage 10.0 (TID 56) (10.244.1.15 executor 3): 
-ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Worker shutting down
-26/12/12 15:55:33 WARN TaskSetManager: Lost task 3.0 in stage 10.0 (TID 52) (10.244.1.15 executor 3): 
-ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Worker shutting down
-    run 1/1: 82.011s
+  [warmup 1/1] 109.404s
+26/12/12 18:22:17 ERROR TaskSchedulerImpl: Lost executor 0 on 10.244.1.15: worker lost: 10.244.1.15:43327 got disassociated
+26/12/12 18:24:45 WARN TaskSetManager: Lost task 4.1 in stage 12.0 (TID 88) (10.244.1.12 executor 2): FetchFailed(BlockManagerId(0, 10.244.1.15, 40441, None), shuffleId=3, mapIndex=0, mapId=49, reduceId=96, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 0), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+26/12/12 18:24:45 WARN TaskSetManager: Lost task 8.0 in stage 12.0 (TID 89) (10.244.1.16 executor 3): FetchFailed(BlockManagerId(0, 10.244.1.15, 40441, None), shuffleId=3, mapIndex=0, mapId=49, reduceId=192, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 0), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+26/12/12 18:24:51 WARN TaskSetManager: Lost task 0.1 in stage 12.0 (TID 87) (10.244.1.12 executor 2): FetchFailed(BlockManagerId(0, 10.244.1.15, 40441, None), shuffleId=3, mapIndex=14, mapId=63, reduceId=17, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:437)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:971)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:86)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage2.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 0), which maintains the block data to fetch is dead.
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:141)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:173)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:152)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:151)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:374)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1209)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1201)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:715)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:194)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	at org.apache.spark.sql.execution.ShuffledRowRDD.compute(ShuffledRowRDD.scala:232)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	... 13 more
+
+)
+    run 1/1: 266.73s
 [exp] Wrote /tmp/exp_out/fault-tolerance_w4.json
 

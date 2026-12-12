@@ -1,69 +1,445 @@
 {
-    "experiment":  "fault-tolerance",
-    "workers":  4,
-    "methodology":  "Each run executes 1 warm-up run followed by 1 warm run with 1 worker pod force-deleted during active shuffle stage (verified via Spark UI REST API)",
-    "baseline_4w_warm_p50_sec":  53.185,
-    "timing":  {
-                   "runs":  3,
-                   "times_sec":  [
-                                     88.65,
-                                     75.558,
-                                     82.011
-                                 ],
-                   "p50_sec":  82.011,
-                   "min_sec":  75.558,
-                   "max_sec":  88.65,
-                   "overhead_vs_4w_warm_pct":  54.2,
-                   "worker_seconds":  328.044
-               },
-    "checksum":  {
-                     "groups":  10220236,
-                     "total_events":  75367614,
-                     "sum_uniq_actors":  14451564
-                 },
-    "all_checksums_match":  true,
-    "run_details":  [
-                        {
-                            "run":  1,
-                            "trigger":  "TRIGGER stageId=9 shuffleReadBytes=0 activeTasks=1",
-                            "kill_utc":  "2026-12-12 15:47:21 UTC",
-                            "victim_pod":  "spark-worker-95dfb5c56-47g9v",
-                            "pod_recovery_sec":  2.46,
-                            "warmup_sec":  102.753,
-                            "fault_run_sec":  88.65,
-                            "checksum":  {
-                                             "groups":  10220236,
-                                             "total_events":  75367614,
-                                             "sum_uniq_actors":  14451564
-                                         }
-                        },
-                        {
-                            "run":  2,
-                            "trigger":  "TRIGGER stageId=9 shuffleReadBytes=0 activeTasks=1",
-                            "kill_utc":  "2026-12-12 15:51:29 UTC",
-                            "victim_pod":  "spark-worker-95dfb5c56-jlnc6",
-                            "pod_recovery_sec":  1.92,
-                            "warmup_sec":  103.83,
-                            "fault_run_sec":  75.558,
-                            "checksum":  {
-                                             "groups":  10220236,
-                                             "total_events":  75367614,
-                                             "sum_uniq_actors":  14451564
-                                         }
-                        },
-                        {
-                            "run":  3,
-                            "trigger":  "TRIGGER stageId=10 shuffleReadBytes=0 activeTasks=1",
-                            "kill_utc":  "2026-12-12 15:55:30 UTC",
-                            "victim_pod":  "spark-worker-95dfb5c56-fsv4t",
-                            "pod_recovery_sec":  2.65,
-                            "warmup_sec":  101.333,
-                            "fault_run_sec":  82.011,
-                            "checksum":  {
-                                             "groups":  10220236,
-                                             "total_events":  75367614,
-                                             "sum_uniq_actors":  14451564
-                                         }
-                        }
-                    ]
+  "experiment": "fault-tolerance",
+  "workers": 4,
+  "methodology": "Each run executes 1 warm-up run followed by 1 measured warm run. Only after warm-up finishes ([warmup 1/1]), 1 spark-worker pod is force-deleted when an active shuffle stage (stageId>=12) has shuffleReadBytes>0 and numActiveTasks>0 via Spark UI REST API.",
+  "baseline_4w_warm_p50_sec": 53.185,
+  "timing": {
+    "runs": 3,
+    "times_sec": [
+      263.007,
+      260.928,
+      266.73
+    ],
+    "p50_sec": 263.007,
+    "min_sec": 260.928,
+    "max_sec": 266.73,
+    "overhead_vs_4w_warm_pct": 394.5,
+    "worker_seconds": 1052.028
+  },
+  "checksum": {
+    "groups": 10220236,
+    "total_events": 75367614,
+    "sum_uniq_actors": 14451564
+  },
+  "all_checksums_match": true,
+  "all_shuffle_triggers_verified": true,
+  "run_details": [
+    {
+      "run": 1,
+      "trigger": "TRIGGER stageId=12 shuffleReadBytes=30542008 activeTasks=8 completeTasks=0",
+      "kill_utc": "2026-12-12 18:08:07 UTC",
+      "victim_pod": "spark-worker-95dfb5c56-f58gm",
+      "replacement_pod": "spark-worker-95dfb5c56-wwjxz",
+      "pod_recovery_sec": 3.8,
+      "warmup_sec": 109.496,
+      "fault_run_sec": 263.007,
+      "checksum": {
+        "groups": 10220236,
+        "total_events": 75367614,
+        "sum_uniq_actors": 14451564
+      },
+      "lost_executor_events": 1,
+      "lost_task_or_fetch_events": 9,
+      "stage_metrics_post_warmup": [
+        {
+          "stageId": 10,
+          "attemptId": 0,
+          "status": "COMPLETE",
+          "numTasks": 30,
+          "numCompleteTasks": 30,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 529237310
+        },
+        {
+          "stageId": 11,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 30,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 11,
+          "attemptId": 1,
+          "status": "COMPLETE",
+          "numTasks": 6,
+          "numCompleteTasks": 6,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 126355986
+        },
+        {
+          "stageId": 12,
+          "attemptId": 0,
+          "status": "FAILED",
+          "numTasks": 9,
+          "numCompleteTasks": 6,
+          "numFailedTasks": 5,
+          "shuffleReadBytes": 381056602,
+          "shuffleWriteBytes": 131058759
+        },
+        {
+          "stageId": 12,
+          "attemptId": 1,
+          "status": "COMPLETE",
+          "numTasks": 3,
+          "numCompleteTasks": 3,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 148180708,
+          "shuffleWriteBytes": 51364227
+        },
+        {
+          "stageId": 13,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 30,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 14,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 9,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 15,
+          "attemptId": 0,
+          "status": "COMPLETE",
+          "numTasks": 9,
+          "numCompleteTasks": 9,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 182422986,
+          "shuffleWriteBytes": 639
+        },
+        {
+          "stageId": 16,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 30,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 17,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 9,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 18,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 9,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 19,
+          "attemptId": 0,
+          "status": "COMPLETE",
+          "numTasks": 1,
+          "numCompleteTasks": 1,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 639,
+          "shuffleWriteBytes": 0
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "trigger": "TRIGGER stageId=12 shuffleReadBytes=47066045 activeTasks=8 completeTasks=0",
+      "kill_utc": "2026-12-12 18:15:12 UTC",
+      "victim_pod": "spark-worker-95dfb5c56-m5jdx",
+      "replacement_pod": "spark-worker-95dfb5c56-dzwsh",
+      "pod_recovery_sec": 3.09,
+      "warmup_sec": 108.079,
+      "fault_run_sec": 260.928,
+      "checksum": {
+        "groups": 10220236,
+        "total_events": 75367614,
+        "sum_uniq_actors": 14451564
+      },
+      "lost_executor_events": 1,
+      "lost_task_or_fetch_events": 11,
+      "stage_metrics_post_warmup": [
+        {
+          "stageId": 10,
+          "attemptId": 0,
+          "status": "COMPLETE",
+          "numTasks": 30,
+          "numCompleteTasks": 30,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 529237310
+        },
+        {
+          "stageId": 11,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 30,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 11,
+          "attemptId": 1,
+          "status": "COMPLETE",
+          "numTasks": 7,
+          "numCompleteTasks": 7,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 127640773
+        },
+        {
+          "stageId": 12,
+          "attemptId": 0,
+          "status": "FAILED",
+          "numTasks": 9,
+          "numCompleteTasks": 6,
+          "numFailedTasks": 5,
+          "shuffleReadBytes": 381056602,
+          "shuffleWriteBytes": 131105746
+        },
+        {
+          "stageId": 12,
+          "attemptId": 1,
+          "status": "COMPLETE",
+          "numTasks": 3,
+          "numCompleteTasks": 3,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 148180708,
+          "shuffleWriteBytes": 51372780
+        },
+        {
+          "stageId": 13,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 30,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 14,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 9,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 15,
+          "attemptId": 0,
+          "status": "COMPLETE",
+          "numTasks": 9,
+          "numCompleteTasks": 9,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 182478526,
+          "shuffleWriteBytes": 639
+        },
+        {
+          "stageId": 16,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 30,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 17,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 9,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 18,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 9,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 19,
+          "attemptId": 0,
+          "status": "COMPLETE",
+          "numTasks": 1,
+          "numCompleteTasks": 1,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 639,
+          "shuffleWriteBytes": 0
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "trigger": "TRIGGER stageId=12 shuffleReadBytes=67271144 activeTasks=8 completeTasks=0",
+      "kill_utc": "2026-12-12 18:22:13 UTC",
+      "victim_pod": "spark-worker-95dfb5c56-wwjxz",
+      "replacement_pod": "spark-worker-95dfb5c56-ncpv2",
+      "pod_recovery_sec": 5.21,
+      "warmup_sec": 109.404,
+      "fault_run_sec": 266.73,
+      "checksum": {
+        "groups": 10220236,
+        "total_events": 75367614,
+        "sum_uniq_actors": 14451564
+      },
+      "lost_executor_events": 1,
+      "lost_task_or_fetch_events": 9,
+      "stage_metrics_post_warmup": [
+        {
+          "stageId": 10,
+          "attemptId": 0,
+          "status": "COMPLETE",
+          "numTasks": 30,
+          "numCompleteTasks": 30,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 529237310
+        },
+        {
+          "stageId": 11,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 30,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 11,
+          "attemptId": 1,
+          "status": "COMPLETE",
+          "numTasks": 7,
+          "numCompleteTasks": 7,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 123459928
+        },
+        {
+          "stageId": 12,
+          "attemptId": 0,
+          "status": "FAILED",
+          "numTasks": 9,
+          "numCompleteTasks": 6,
+          "numFailedTasks": 5,
+          "shuffleReadBytes": 448413680,
+          "shuffleWriteBytes": 131141014
+        },
+        {
+          "stageId": 12,
+          "attemptId": 1,
+          "status": "COMPLETE",
+          "numTasks": 3,
+          "numCompleteTasks": 3,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 148094774,
+          "shuffleWriteBytes": 51322105
+        },
+        {
+          "stageId": 13,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 30,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 14,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 9,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 15,
+          "attemptId": 0,
+          "status": "COMPLETE",
+          "numTasks": 9,
+          "numCompleteTasks": 9,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 182463119,
+          "shuffleWriteBytes": 639
+        },
+        {
+          "stageId": 16,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 30,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 17,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 9,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 18,
+          "attemptId": 0,
+          "status": "SKIPPED",
+          "numTasks": 9,
+          "numCompleteTasks": 0,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 0,
+          "shuffleWriteBytes": 0
+        },
+        {
+          "stageId": 19,
+          "attemptId": 0,
+          "status": "COMPLETE",
+          "numTasks": 1,
+          "numCompleteTasks": 1,
+          "numFailedTasks": 0,
+          "shuffleReadBytes": 639,
+          "shuffleWriteBytes": 0
+        }
+      ]
+    }
+  ]
 }
