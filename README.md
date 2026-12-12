@@ -1,6 +1,6 @@
 # BigData-IT4931
 
-Bài tập lớn môn Lưu trữ và xử lý dữ liệu lớn (IT4931) - Nhóm 3.
+Bài tập lớn môn Lưu trữ và xử lý dữ liệu lớn (IT4931) - Nhóm 7.
 
 **Đề tài 3:** Mining the Global Open-Source Software Ecosystem
 
