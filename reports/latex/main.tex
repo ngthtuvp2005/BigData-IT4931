@@ -160,9 +160,9 @@
 
 Báo cáo này trình bày thiết kế, triển khai và đánh giá thực nghiệm một nền tảng lưu trữ và xử lý dữ liệu lớn phân tán nhằm phân tích hệ sinh thái phần mềm mã nguồn mở toàn cầu từ dữ liệu thô GH Archive. Thay vì sử dụng bản sao truy vấn sẵn trên dịch vụ đám mây, toàn bộ quy trình từ thu thập tệp nén theo giờ, giải nén và chuẩn hóa JSON bán cấu trúc, tổ chức lưu trữ dạng cột theo bảng, cho tới phục vụ truy vấn SQL phân tán và trực quan hóa đều được xây dựng và vận hành khép kín trên cụm Kubernetes (\texttt{kind} 2 node).
 
-Hệ thống xử lý tập dữ liệu gồm 15 ngày liên tục (\texttt{2025-01-01} đến \texttt{2025-01-15}) với \metric{360 tệp} \texttt{.json.gz}, tổng dung lượng thô \metric{30.557 GiB} tương ứng \metric{75,367,614 sự kiện} trên \metric{6,112,831 kho mã nguồn} (repository), không ghi nhận dòng JSON lỗi. Tầng dữ liệu chuẩn hóa được tổ chức theo mô hình bảng trung tâm \texttt{events\_core} kết hợp ba bảng chuyên biệt cho các loại sự kiện giàu thuộc tính (\texttt{push\_events}, \texttt{pr\_events}, \texttt{issue\_events}) dưới định dạng Apache Iceberg/Parquet (nén Snappy) trên MinIO. Nhờ lược bỏ phần \texttt{payload} dư thừa và lưu trữ theo cột, dung lượng bảng \texttt{events\_core} giảm xuống \metric{2.75 GiB} (giảm \metric{91.0\%}, tức \metric{11.1 lần}), và tổng cả 4 bảng là \metric{3.82 GiB} (4.10 GB hệ thập phân, giảm \metric{8.0 lần}).
+Hệ thống xử lý tập dữ liệu gồm 15 ngày liên tục (\texttt{2025-01-01} đến \texttt{2025-01-15}) với \metric{360 tệp} \texttt{.json.gz}, tổng dung lượng thô \metric{30.557 GiB} tương ứng \metric{75,367,614 sự kiện} trên \metric{6,034,522 kho mã nguồn} (\texttt{repo\_id} duy nhất), không ghi nhận dòng JSON lỗi. Tầng dữ liệu chuẩn hóa được tổ chức theo mô hình bảng trung tâm \texttt{events\_core} kết hợp ba bảng chuyên biệt cho các loại sự kiện giàu thuộc tính (\texttt{push\_events}, \texttt{pr\_events}, \texttt{issue\_events}) dưới định dạng Apache Iceberg/Parquet (nén Snappy) trên MinIO. Nhờ lược bỏ phần \texttt{payload} dư thừa và lưu trữ theo cột, dung lượng bảng \texttt{events\_core} giảm xuống \metric{2.75 GiB} (giảm \metric{91.0\%}, tức \metric{11.1 lần}), và tổng cả 4 bảng là \metric{3.82 GiB} (4.10 GB hệ thập phân, giảm \metric{8.0 lần}).
 
-Trên tầng phục vụ Trino 464 kết nối Apache Superset 4.0.2, nhóm thực hiện đầy đủ 5 nhóm phân tích trên toàn bộ 75.37 triệu sự kiện, đồng thời đề xuất chỉ số sức khỏe và động lực cộng đồng CMHI kết hợp quy mô đóng góp, mức độ phi tập trung và tỷ lệ tương tác kỹ thuật nhằm tách biệt các cộng đồng phát triển bền vững khỏi nhiễu tự động hóa. Chuỗi 5 thí nghiệm hệ thống cho thấy Iceberg/Parquet tăng tốc truy vấn \metric{12.45 lần} (tổng hợp theo loại) và \metric{6.13 lần} (đếm giá trị phân biệt) so với Raw JSON; chiến lược phân vùng theo \texttt{event\_date} tránh được \metric{30 tệp nhỏ} dưới 1 MB và độ lệch kích thước tệp \metric{1,604 lần} của phương án phân vùng kép; thời gian xử lý chỉ tăng \metric{1.73 lần} khi dữ liệu tăng \metric{5.65 lần}; mở rộng từ 1 lên 4 Spark worker đạt hệ số tăng tốc \metric{2.23 lần}; và khi xóa nóng một worker pod giữa giai đoạn shuffle ở giây thứ 50, hệ thống tự động khôi phục pod sau \metric{6 giây}, tính lại tác vụ thất bại và hoàn tất với kết quả khớp tuyệt đối \metric{100\%}.
+Trên tầng phục vụ Trino 464 kết nối Apache Superset 4.0.2, nhóm thực hiện đầy đủ 5 nhóm phân tích trên toàn bộ 75.37 triệu sự kiện, đồng thời đề xuất chỉ số sức khỏe cộng đồng CHI (loại bỏ \texttt{WatchEvent} và \texttt{ForkEvent} ngay từ đầu truy vấn) nhằm tách biệt các cộng đồng phát triển bền vững khỏi nhiễu tự động hóa. Chuỗi 5 thí nghiệm hệ thống cho thấy Iceberg/Parquet tăng tốc truy vấn \metric{12.45 lần} (tổng hợp theo loại) và \metric{6.13 lần} (đếm giá trị phân biệt) so với Raw JSON; chiến lược phân vùng theo \texttt{event\_date} tránh được \metric{30 tệp nhỏ} dưới 1 MB và độ lệch kích thước tệp \metric{1,604 lần} của phương án phân vùng kép; thời gian xử lý chỉ tăng \metric{1.73 lần} khi dữ liệu tăng \metric{5.65 lần}; mở rộng từ 1 lên 4 Spark worker (đo 5 lượt bỏ lượt warm-up đầu, 0 lỗi \texttt{Lost executor}) đạt hệ số tăng tốc \metric{2.42 lần}; và trong 3 lượt thử nghiệm xóa nóng một worker pod đúng giai đoạn shuffle, Kubernetes khôi phục pod sau \metric{1.92--2.65 giây}, Spark tính lại tác vụ mất và hoàn tất với P50 \metric{82.01 giây} (+54.2\% so với 4 worker warm) cùng checksum khớp tuyệt đối \metric{100\%}.
 
 \tableofcontents
 \listoffigures
@@ -188,6 +188,7 @@ Dữ liệu được tải trực tiếp từ nguồn chính thức của GH Arc
 
 \begin{table}[H]
 \centering
+\small
 \caption{Tổng quan tập dữ liệu GH Archive được xử lý}
 \label{tab:dataset-overview}
 \begin{tabular}{|l|l|}
@@ -198,12 +199,30 @@ Khoảng thời gian & \texttt{2025-01-01} đến \texttt{2025-01-15} (15 ngày 
 Số tệp nguồn & 360/360 tệp \texttt{.json.gz} theo giờ (0 tệp thiếu, 0 lỗi) \\ \hline
 Dung lượng tầng Raw & 30.557 GiB (trung bình 2.04 GiB/ngày) \\ \hline
 Tổng số sự kiện hợp lệ & 75,367,614 bản ghi (0 dòng JSON hỏng) \\ \hline
-Số repository duy nhất & 6,112,831 repository \\ \hline
+Số repository duy nhất & 6,034,522 \texttt{repo\_id} duy nhất (6,112,831 cặp \texttt{repo\_id, repo\_name}) \\ \hline
 Dung lượng tầng Curated & \texttt{events\_core}: 2.75 GiB; cả 4 bảng: 3.82 GiB (4.10 GB) \\ \hline
 \end{tabular}
 \end{table}
 
-Trong năm 2025, lưu lượng sự kiện GitHub công khai đạt trung bình 2.04 GiB tệp nén và 5.02 triệu sự kiện mỗi ngày (thấp nhất ngày 01/01 với 3,909,993 sự kiện; cao nhất ngày 11/01 với 5,762,897 sự kiện). Với quy mô này, 15 ngày liên tục đã đạt 30.56 GiB dữ liệu thô và hơn 75.3 triệu sự kiện, đáp ứng đúng ngưỡng 30--80 GB của đề tài trong điều kiện ổ đĩa cục bộ, đồng thời bao quát đủ hai chu kỳ tuần hoàn chỉnh (ngày lễ, ngày làm việc và cuối tuần) phục vụ phân tích chuỗi thời gian và tăng trưởng giữa hai nửa kỳ.
+Trong năm 2025, lưu lượng sự kiện GitHub công khai đạt trung bình 2.04 GiB tệp nén và 5.02 triệu sự kiện mỗi ngày (thấp nhất ngày 01/01 với 3,909,993 sự kiện; cao nhất ngày 11/01 với 5,762,897 sự kiện). Mặc dù đề bài gợi ý phạm vi 6--24 tháng, với lưu lượng năm 2025 thì 6 tháng dữ liệu sẽ lên tới xấp xỉ 370 GiB nén (vượt xa khung khuyến nghị 30--80 GB và dung lượng đĩa cục bộ). Do đó, nhóm chọn 15 ngày liên tục để đạt đúng 30.56 GiB nén và 75.37 triệu sự kiện; đồng thời khẳng định rõ phạm vi 15 ngày chỉ dùng để phân tích hành vi và biến động ngắn hạn, không ngoại suy cho xu hướng mùa vụ dài hạn.
+
+\section{Phân công công việc trong nhóm}
+Toàn bộ mã nguồn và thực nghiệm chạy tập trung trên cụm Kubernetes cục bộ tại máy trạm của thành viên giữ kho lưu trữ nên lịch sử commit trên GitHub đứng tên một tài khoản chính. Phân công trách nhiệm thực tế giữa ba thành viên Nhóm 3 được tổng hợp ở Bảng~\ref{tab:team-roles}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Phân công công việc giữa các thành viên Nhóm 3}
+\label{tab:team-roles}
+\begin{tabularx}{\textwidth}{|L{3.5cm}|c|Y|}
+\hline
+\rowcolor{tablehead} \textbf{Thành viên} & \textbf{MSSV} & \textbf{Nhiệm vụ phụ trách} \\
+\hline
+Nguyễn Thanh Tú & 20230075 & Triển khai cụm Kubernetes (\texttt{infra/}), lưu trữ MinIO \& Iceberg REST, vận hành ETL Spark và chạy thực nghiệm hệ thống trên cụm. \\ \hline
+Hoàng Minh Khôi & 20230042 & Thiết kế truy vấn phân tích Trino (\texttt{sql/}), rà soát logic thực nghiệm, đối chiếu log Spark và chuẩn hóa các chỉ số phân tích. \\ \hline
+Đinh Việt Hùng & 20230033 & Khảo sát dữ liệu GH Archive, xây dựng Dashboard Apache Superset, tổng hợp báo cáo kỹ thuật và chuẩn bị slide thuyết trình. \\ \hline
+\end{tabularx}
+\end{table}
 
 \section{Yêu cầu kỹ thuật và mục tiêu hệ thống}
 Hệ thống được thiết kế để thỏa mãn đầy đủ năm yêu cầu cốt lõi của bài toán:
@@ -273,7 +292,7 @@ Cụm thử nghiệm vận hành trên máy trạm Windows 11 có 20 luồng CPU
 MinIO & \texttt{\scriptsize chainguard/minio} & 256Mi / 512Mi & \texttt{9000} (API), \texttt{9001} (Console); mount \texttt{/mnt/minio}. \\ \hline
 Iceberg REST & \texttt{\scriptsize tabulario/iceberg-rest:1.6.0} & 256Mi / 512Mi & \texttt{8181}; JDBC SQLite bền vững tại \texttt{iceberg.db}. \\ \hline
 Spark Master & \texttt{\scriptsize bigdata-spark:3.5.4} & 512Mi / 1800Mi & \texttt{8080} (UI); tích hợp Iceberg 1.6.1 \& Hadoop-AWS 3.3.4; \texttt{enableServiceLinks: false}. \\ \hline
-Spark Worker & \texttt{\scriptsize bigdata-spark:3.5.4} & 768Mi / 1600Mi & 2 cores / 1g mỗi worker; scale \texttt{0/1/2/4} replicas theo giai đoạn. \\ \hline
+Spark Worker & \texttt{\scriptsize bigdata-spark:3.5.4} & 768Mi / 1900Mi & 2 cores / 1200m mỗi worker (đợt 1 chạy 4 cores / 1500m); scale \texttt{0/1/2/4} replicas. \\ \hline
 Trino & \texttt{\scriptsize trinodb/trino:464} & 1Gi / 3400Mi & \texttt{8082}; \texttt{-Xmx2400M}, \texttt{max-memory-per-node=1600MB}, \texttt{spill-enabled=true}. \\ \hline
 Superset & \texttt{\scriptsize bigdata-superset:4.0.2} & 512Mi / 1536Mi & \texttt{8088}; cài sẵn \texttt{trino[sqlalchemy]}; \texttt{enableServiceLinks: false}. \\ \hline
 \end{tabularx}
@@ -338,7 +357,7 @@ Chống trùng lặp khi chạy lại & 24/24 tệp ngày 01/01 được bỏ qu
 Dòng JSON hỏng & 0 dòng trên 75,367,614 bản ghi & Chế độ đọc \texttt{PERMISSIVE}, đếm và loại trước khi ghi. \\ \hline
 Thiếu trường bắt buộc & 0 bản ghi thiếu \texttt{id}, \texttt{type}, \texttt{created\_at} & Lọc \texttt{IS NOT NULL} và kiểm tra chuyển đổi \texttt{TIMESTAMP}. \\ \hline
 Tỷ lệ \texttt{org} rỗng & 84.27\% (mẫu 1 giờ) & Phản ánh đúng tỷ lệ repository cá nhân; giữ nguyên \texttt{NULL}. \\ \hline
-Dữ liệu nhiễu / skew do bot & Repo nóng nhất (\texttt{frdpzk2/ppub}) có 479,024 sự kiện (gấp 159,675x trung vị) & Giữ nguyên ở tầng Silver để bảo toàn dữ liệu gốc; lọc nhiễu có kiểm soát ở tầng truy vấn khi tính chỉ số CMHI. \\ \hline
+Dữ liệu nhiễu / skew do bot & Repo nóng nhất (\texttt{frdpzk2/ppub}) có 479,024 sự kiện (gấp 159,675x trung vị) & Giữ nguyên ở tầng Silver để bảo toàn dữ liệu gốc; lọc \texttt{WatchEvent}/\texttt{ForkEvent} ở tầng truy vấn khi tính chỉ số CHI. \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -364,8 +383,8 @@ Hình~\ref{fig:event-daily} trình bày cơ cấu 10 loại sự kiện phổ bi
 Ba nhận xét chính rút ra từ kết quả phân tích:
 \begin{itemize}
     \item \textbf{Mức độ áp đảo của hoạt động đẩy mã:} \texttt{PushEvent} đạt 50,683,079 sự kiện (67.2\% toàn hệ thống), gấp 6.5 lần loại đứng thứ hai là \texttt{CreateEvent} (7.81 triệu, 10.4\%) và gấp 11.3 lần \texttt{PullRequestEvent} (4.47 triệu, 5.9\%).
-    \item \textbf{Hiệu ứng ngày lễ và chu kỳ tuần rõ nét:} Ngày Tết Dương lịch \texttt{2025-01-01} ghi nhận đáy hoạt động với 3.91 triệu sự kiện và 678.7 nghìn repo; sang tuần làm việc thứ hai (\texttt{06/01--10/01}), số repo hoạt động ổn định quanh mức 917--950 nghìn/ngày, sau đó giảm mạnh vào hai ngày cuối tuần (\texttt{04--05/01} và \texttt{11--12/01}). Đáng chú ý là ngày Thứ Bảy \texttt{11/01} vẫn đạt đỉnh 5.76 triệu sự kiện dù số repo hoạt động tụt xuống 698.8 nghìn -- dấu hiệu đặc trưng của các lịch chạy CI/bot tự động dồn vào cuối tuần.
-    \item \textbf{Nhịp sinh học lập trình toàn cầu (Hình~\ref{fig:heatmap}):} Bản đồ nhiệt theo thứ và giờ UTC cho thấy khung giờ cao điểm tập trung rõ rệt từ 13:00 đến 17:00 UTC các ngày Thứ Hai đến Thứ Sáu (giao thoa giờ làm việc buổi chiều châu Âu và buổi sáng bờ Đông nước Mỹ), trong khi khung 22:00--04:00 UTC và hai ngày cuối tuần giảm sâu.
+    \item \textbf{Hiệu ứng ngày lễ, chu kỳ tuần và đột biến cục bộ ngày 11/01:} Ngày Tết Dương lịch \texttt{2025-01-01} ghi nhận đáy hoạt động với 3.91 triệu sự kiện và 678.7 nghìn repo; sang tuần làm việc thứ hai (\texttt{06/01--10/01}), số repo hoạt động ổn định quanh mức 917--950 nghìn/ngày rồi giảm xuống 698--735 nghìn vào cuối tuần. Đáng chú ý là Thứ Bảy \texttt{2025-01-11} đạt đỉnh 5.76 triệu sự kiện trong khi Thứ Bảy \texttt{2025-01-04} chỉ có 4.19 triệu. Truy vấn đối chiếu hai ngày cho thấy riêng \texttt{PushEvent} tăng đột biến \metric{+1,608,714} (từ 2.94 triệu lên 4.54 triệu) trong khi 14 loại sự kiện còn lại gần như không đổi; riêng tài khoản \texttt{github-actions[bot]} tạo 2,622,145 \texttt{PushEvent} (57.7\% tổng Push ngày 11/01) và Top 10 repo của ngày này đều là cụm repo tự sinh tên (\texttt{gouldstefan/*}, \texttt{haydenta1999/*}, \texttt{asatyrdia/*}, mỗi repo 68k--82k Push), bùng phát cục bộ từ 04:00 đến 21:00 UTC rồi dừng đột ngột lúc 22:00 UTC.
+    \item \textbf{Nhịp sinh học lập trình toàn cầu (Hình~\ref{fig:heatmap}):} Sau khi chuẩn hóa chia trung bình theo số ngày thực tế (vì 15 ngày có 3 Thứ Tư nhưng chỉ có 2 ngày cho các thứ còn lại), bản đồ nhiệt cho thấy khung giờ cao điểm tập trung rõ rệt từ \metric{12:00 đến 18:00 UTC} các ngày Thứ Hai đến Thứ Sáu với đỉnh tại \metric{12:00 UTC} (trung bình 264,366 sự kiện/giờ/ngày), phản ánh giai đoạn giao thoa giờ làm việc châu Âu và bờ Đông nước Mỹ.
 \end{itemize}
 
 \begin{figure}[H]
@@ -385,52 +404,52 @@ Phân tích mức độ tập trung contributor (\nolinkurl{03_contributor_conce
     \item \textbf{Quy trình phát triển đặc thù:} \texttt{pytorch/pytorch} có tỷ lệ merge qua sự kiện GitHub PR rất thấp (4.9\%) do dự án sử dụng hệ thống kiểm thử và hợp nhất nội bộ (\textit{mergebot}/\textit{ghstack}) thay vì nút merge mặc định trên GitHub.
 \end{itemize}
 
-\section{Phát hiện repository tăng trưởng nhanh và chỉ số sức khỏe cộng đồng CMHI}
-Để nhận diện các repository tăng tốc đột biến trong kỳ, truy vấn \texttt{04b} so sánh số sự kiện nửa sau (\texttt{09/01--15/01}) với nửa đầu (\texttt{01/01--08/01}), yêu cầu tối thiểu 50 sự kiện ở nửa đầu, 200 sự kiện và 20 tài khoản ở nửa sau. Các dự án tăng trưởng mạnh nhất gồm \texttt{TabbyML/tabby} (tăng 18.24 lần, từ 235 lên 4,521 sự kiện với 4,206 tài khoản), \texttt{automl/TabPFN} (17.50 lần, sau thời điểm công bố bài báo Nature đầu tháng 1/2025), \texttt{braze-inc/braze-docs} (14.92 lần) và \texttt{spemilo/electrum} (12.70 lần).
+\section{Phát hiện repository tăng trưởng nhanh và chỉ số sức khỏe cộng đồng CHI}
+Để nhận diện các repository tăng tốc đột biến trong kỳ mà không bị lệch do độ dài hai nửa khác nhau (8 ngày đầu \texttt{01/01--08/01} so với 7 ngày sau \texttt{09/01--15/01}), truy vấn \texttt{04b} chuẩn hóa sang \textbf{trung bình sự kiện mỗi ngày}, yêu cầu tối thiểu 50 sự kiện ở nửa đầu, 200 sự kiện và 20 tài khoản ở nửa sau. Các dự án tăng tốc mạnh nhất gồm \texttt{TabbyML/tabby} (tăng \metric{20.98 lần}, từ 29.38 lên 645.86 sự kiện/ngày với 4,206 tài khoản), \texttt{automl/TabPFN} (\metric{20.14 lần}, sau thời điểm công bố bài báo Nature đầu tháng 1/2025), \texttt{braze-inc/braze-docs} (\metric{17.20 lần}) và \texttt{spemilo/electrum} (\metric{14.66 lần}).
 
-Để khắc phục hạn chế của việc xếp hạng đơn thuần theo tổng sự kiện (dễ bị chi phối bởi bot đẩy mã) hoặc số tài khoản duy nhất (dễ bị nhiễu bởi chiến dịch gom sao/fork), nhóm đề xuất \textbf{Chỉ số Sức khỏe và Động lực Cộng đồng -- CMHI} (\textit{Community Momentum \& Health Index}):
+Để khắc phục hạn chế của việc xếp hạng đơn thuần theo tổng sự kiện (dễ bị chi phối bởi bot đẩy mã) hoặc số tài khoản duy nhất (dễ bị nhiễu bởi chiến dịch gom sao/fork), nhóm đề xuất \textbf{Chỉ số Sức khỏe Cộng đồng -- CHI} (\textit{Community Health Index}). Khác với đếm tương tác thụ động, truy vấn loại bỏ hoàn toàn \texttt{WatchEvent} và \texttt{ForkEvent} ngay ở bước lọc đầu vào (\texttt{WHERE event\_type NOT IN ('WatchEvent', 'ForkEvent')}) rồi tính:
 \begin{center}
 \fcolorbox{hustred}{redtint}{%
 \begin{minipage}{0.92\textwidth}
 \begin{equation}
-    \text{CMHI}(r) = \ln(1 + U_r) \cdot \left(1 - s_{1,r}\right) \cdot \left(1 + 2\, c_r\right)
-    \label{eq:cmhi}
+    \text{CHI}(r) = \ln(1 + U_r) \cdot \left(1 - s_{1,r}\right) \cdot \left(1 + 2\, c_r\right)
+    \label{eq:chi}
 \end{equation}
 \end{minipage}}
 \end{center}
 trong đó:
 \begin{itemize}
-    \item $U_r$ là số contributor duy nhất của repository $r$; hàm $\ln(1 + U_r)$ thưởng cho cộng đồng đông đảo nhưng tránh để các dự án viral áp đảo hoàn toàn quy mô trung bình.
+    \item $U_r$ (\texttt{active\_contributors}) là số tài khoản có đóng góp/tương tác kỹ thuật thực sự (đã loại người chỉ Star/Fork); hàm $\ln(1 + U_r)$ thưởng cho cộng đồng rộng nhưng tránh để một số dự án cực lớn lấn át hoàn toàn.
     \item $1 - s_{1,r}$ là điểm phi tập trung (\texttt{decentralization\_score}), với $s_{1,r}$ là tỷ trọng sự kiện của tài khoản tích cực nhất; thành phần này phạt mạnh các kho phụ thuộc vào một cá nhân hoặc một bot duy nhất.
-    \item $c_r$ là tỷ lệ sự kiện cộng tác kỹ thuật (\texttt{collab\_ratio}), chỉ tính trên 5 loại sự kiện tương tác sâu gồm \texttt{PullRequestEvent}, \texttt{IssuesEvent}, \texttt{IssueCommentEvent}, \texttt{PullRequestReviewEvent} và \texttt{PullRequestReviewCommentEvent} (chủ động loại trừ \texttt{ForkEvent} và \texttt{WatchEvent} để chặn hiện tượng bot-fork hàng loạt).
-    \item Ngưỡng lọc chất lượng tối thiểu: $U_r \ge 30$, tổng sự kiện $\ge 150$, $\texttt{push\_events} \ge 10$ và $\texttt{pr\_events} \ge 10$.
+    \item $c_r$ là tỷ lệ sự kiện cộng tác kỹ thuật (\texttt{collab\_ratio}), tính trên 5 loại sự kiện tương tác sâu gồm \texttt{PullRequestEvent}, \texttt{IssuesEvent}, \texttt{IssueCommentEvent}, \texttt{PullRequestReviewEvent} và \texttt{PullRequestReviewCommentEvent}.
+    \item Ngưỡng lọc chất lượng tối thiểu: $U_r \ge 30$, tổng sự kiện kỹ thuật $\ge 150$, $\texttt{push\_events} \ge 10$ và $\texttt{pr\_events} \ge 10$.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{fig04_cmhi_and_fast_growing.png}
-    \caption{Top 12 cộng đồng mã nguồn mở bền vững theo chỉ số CMHI (trái) và Top 10 repository tăng trưởng nhanh nhất trong nửa sau kỳ khảo sát (phải).}
+    \caption{Top 12 cộng đồng mã nguồn mở bền vững theo chỉ số CHI (trái) và Top 10 repository tăng trưởng trung bình/ngày nhanh nhất (phải).}
     \label{fig:cmhi-growth}
 \end{figure}
 
-Kết quả tại Hình~\ref{fig:cmhi-growth} và Bảng~\ref{tab:cmhi-top} cho thấy CMHI loại bỏ hoàn toàn các kho bot/spam và đưa đúng các dự án mã nguồn mở đầu ngành có hoạt động review mã sôi nổi lên đầu bảng, đứng đầu là \texttt{NixOS/nixpkgs} (19.59), \texttt{home-assistant/core} (19.53), \texttt{llvm/llvm-project} (18.84), \texttt{Koenkk/zigbee2mqtt} (17.82) và \texttt{flutter/flutter} (17.53).
+Kết quả tại Hình~\ref{fig:cmhi-growth} và Bảng~\ref{tab:cmhi-top} cho thấy CHI loại bỏ triệt để các kho bot/spam lẫn hiện tượng tăng Star ảo và đưa đúng các dự án mã nguồn mở có hoạt động review mã sôi nổi lên đầu bảng, đứng đầu là \texttt{home-assistant/core} (19.45), \texttt{NixOS/nixpkgs} (19.36), \texttt{llvm/llvm-project} (18.39), \texttt{Koenkk/zigbee2mqtt} (18.03) và \texttt{flutter/flutter} (17.14).
 
 \begin{table}[H]
 \centering
-\caption{Top 8 repository theo chỉ số sức khỏe cộng đồng CMHI}
+\caption{Top 8 repository theo chỉ số sức khỏe cộng đồng CHI (đã loại Watch/Fork)}
 \label{tab:cmhi-top}
 \begin{tabular}{|l|r|r|r|r|r|r|}
 \hline
-\rowcolor{tablehead} \textbf{Repository} & \textbf{Devs ($U_r$)} & \textbf{Events} & \textbf{PRs} & \textbf{$1 - s_{1,r}$} & \textbf{$c_r$} & \textbf{CMHI} \\
+\rowcolor{tablehead} \textbf{Repository} & \textbf{Devs ($U_r$)} & \textbf{Events} & \textbf{PRs} & \textbf{$1 - s_{1,r}$} & \textbf{$c_r$} & \textbf{CHI} \\
 \hline
-\texttt{NixOS/nixpkgs}       & 2,055 & 26,840 & 6,728 & 0.9489 & 0.8531 & \textbf{19.59} \\ \hline
-\texttt{home-assistant/core} & 3,562 & 14,979 & 1,167 & 0.8868 & 0.8465 & \textbf{19.53} \\ \hline
-\texttt{llvm/llvm-project}   & 1,511 & 22,506 & 2,280 & 0.9262 & 0.8894 & \textbf{18.84} \\ \hline
-\texttt{Koenkk/zigbee2mqtt}  & 1,375 &  3,685 &    61 & 0.8798 & 0.9015 & \textbf{17.82} \\ \hline
-\texttt{flutter/flutter}     & 1,558 &  6,816 &   446 & 0.9316 & 0.7799 & \textbf{17.53} \\ \hline
-\texttt{godotengine/godot}   & 1,391 &  6,846 &   664 & 0.8307 & 0.8652 & \textbf{16.42} \\ \hline
-\texttt{rust-lang/rust}      & 1,010 &  8,698 &   735 & 0.8338 & 0.9142 & \textbf{16.32} \\ \hline
-\texttt{python/cpython}      &   696 &  5,883 &   634 & 0.9024 & 0.8774 & \textbf{16.28} \\ \hline
+\texttt{home-assistant/core} & 2,441 & 13,755 & 1,167 & 0.8767 & 0.9218 & \textbf{19.45} \\ \hline
+\texttt{NixOS/nixpkgs}       & 1,752 & 26,405 & 6,728 & 0.9481 & 0.8671 & \textbf{19.36} \\ \hline
+\texttt{llvm/llvm-project}   & 1,176 & 22,096 & 2,280 & 0.9249 & 0.9059 & \textbf{18.39} \\ \hline
+\texttt{Koenkk/zigbee2mqtt}  & 1,144 &  3,424 &    61 & 0.8706 & 0.9702 & \textbf{18.03} \\ \hline
+\texttt{flutter/flutter}     &   822 &  6,015 &   446 & 0.9225 & 0.8838 & \textbf{17.14} \\ \hline
+\texttt{microsoft/vscode}    &   851 &  4,703 &   527 & 0.8990 & 0.8216 & \textbf{16.03} \\ \hline
+\texttt{zephyrproject-rtos/zephyr} & 471 & 7,205 & 801 & 0.8733 & 0.9542 & \textbf{15.64} \\ \hline
+\texttt{elizaOS/eliza}       &   546 &  4,794 &   902 & 0.8963 & 0.8703 & \textbf{15.49} \\ \hline
 \end{tabular}
 \end{table}
 
@@ -450,7 +469,11 @@ Apache Superset 4.0.2 được triển khai tại \url{http://localhost:8088} v�
 \chapter{Thí nghiệm đánh giá hệ thống}
 
 \section{Thiết lập và phương pháp thực nghiệm}
-Tất cả 5 thí nghiệm hệ thống được tự động hóa trong \texttt{experiments/run\_spark\_experiments.py} và thực thi trên cụm \texttt{kind} 2 node (host 20 luồng CPU, 16 GB RAM; WSL 2 cấp 11 GB RAM / 12 CPU). Trước khi chạy benchmark Spark, Trino và Superset được scale về 0 để bảo đảm không có nhiễu tranh chấp tài nguyên nền. Mỗi phép đo (trừ kịch bản gây lỗi một lần và trích xuất kế hoạch thực thi) đều chạy lặp 3 lần để ghi nhận trung vị (P50), biên độ \texttt{[min, max]}, tổng chi phí tính toán (\texttt{worker-seconds} = P50 $\times$ số worker), đồng thời kiểm tra checksum đầu ra nhằm bảo đảm tính chính xác tuyệt đối giữa các cấu hình.
+Tất cả 5 thí nghiệm hệ thống được tự động hóa trong \texttt{experiments/run\_spark\_experiments.py} và thực thi trên cụm \texttt{kind} 2 node (host 20 luồng CPU, 16 GB RAM; WSL 2 cấp 11 GB RAM / 12 CPU). Trước khi chạy benchmark Spark, Trino và Superset được scale về 0 để loại bỏ tranh chấp tài nguyên nền. Cấu hình executor được tách rõ theo hai đợt đo:
+\begin{itemize}
+    \item \textbf{Đợt 1 (\texttt{batch1.log} -- Thí nghiệm 1, 2, 3):} chạy với 2 Spark worker, mỗi executor cấu hình \texttt{4 cores / 1500 MB}, lặp 3 lần lấy P50 và \texttt{[min, max]}.
+    \item \textbf{Đợt 2 (\texttt{scale\_out.log}, \texttt{fault\_recovery.log}, \texttt{execution-plan} -- Thí nghiệm 4, 5):} chạy với worker \texttt{2 cores / 1200 MB} (\texttt{--executor-memory 1000m}, limit \texttt{1900Mi}) để mở rộng ổn định tới 4 worker không phát sinh \texttt{Lost executor}. Scale-out chạy \metric{5 lượt} mỗi cấu hình (1 lượt warm-up loại khỏi thống kê + 4 lượt đo chính thức); Fault Tolerance chạy \metric{3 lượt} độc lập theo cùng điều kiện warm-vs-warm.
+\end{itemize}
 
 \section{Thí nghiệm 1: Raw JSON vs Iceberg/Parquet}
 Thí nghiệm đối chiếu đọc trực tiếp tệp thô \texttt{.json.gz} trên MinIO với đọc bảng Iceberg/Parquet \texttt{events\_core} trên lát cắt 2 ngày (\texttt{2025-01-01} đến \texttt{2025-01-02}, 8,587,249 bản ghi; Raw = 3,453.8 MB / 48 tệp vs Iceberg = 321.8 MB / 2 tệp) với 2 Spark worker.
@@ -527,58 +550,73 @@ Truy vấn đại diện (\texttt{GROUP BY repo\_id} tính \texttt{COUNT(*)} và
 Khi khối lượng dữ liệu tăng 5.65 lần (từ 13.33 triệu lên 75.37 triệu bản ghi; số repo đạt ngưỡng tăng từ 27,803 lên 175,293), thời gian thực thi P50 chỉ tăng 1.73 lần (từ 12.89s lên 15.70s ở 9 ngày và 22.33s ở 15 ngày). Tốc độ tăng dưới tuyến tính này cho thấy ở mức dữ liệu nhỏ, chi phí cố định khởi tạo stage, đọc metadata Iceberg và lập lịch task chiếm phần đáng kể; khi dữ liệu lớn dần, tài nguyên các executor được khai thác hiệu quả hơn.
 
 \section{Thí nghiệm 4: Mở rộng ngang (Scale-out) và Chịu lỗi (Fault Recovery)}
-Nhóm thực thi phép tổng hợp nặng \texttt{GROUP BY repo\_id, event\_type} kèm \texttt{COUNT(DISTINCT actor\_id)} trên toàn bộ 75,367,614 bản ghi (tạo 10,220,236 nhóm; tổng \texttt{uniq\_actors} = 14,451,564) khi thay đổi số Spark worker từ 1 lên 2 và 4. Sau đó, ở cấu hình 4 worker, một pod worker bị xóa nóng ở giây thứ 50 giữa giai đoạn shuffle bằng \texttt{kubectl delete pod --grace-period=0 --force}.
+Nhóm thực thi phép tổng hợp nặng \texttt{GROUP BY repo\_id, event\_type} kèm \texttt{COUNT(DISTINCT actor\_id)} trên toàn bộ 75,367,614 bản ghi (10,220,236 nhóm; tổng \texttt{uniq\_actors} = 14,451,564) khi tăng số Spark worker từ 1 lên 2 và 4 (mỗi cấu hình chạy 5 lượt, loại lượt warm-up đầu, 0 lỗi \texttt{Lost executor} trên toàn bộ \texttt{scale\_out.log}). Với thí nghiệm chịu lỗi, nhóm chạy 3 lượt độc lập trên 4 worker: mỗi lượt chạy 1 lượt warm-up trước, sau đó truy vấn Spark UI REST API (\texttt{port 4040}) để xác nhận lượt đo warm đã vào stage shuffle (\texttt{stageId=9/10}) rồi xóa nóng 1 pod worker bằng \texttt{kubectl delete pod --grace-period=0 --force}.
 
 \begin{table}[H]
 \centering
-\small
-\setlength{\tabcolsep}{4.5pt}
-\caption{Kết quả thí nghiệm Scale-out và Fault Tolerance trên 75.37 triệu sự kiện}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Kết quả thí nghiệm Scale-out (5 lượt bỏ warm-up) và Fault Tolerance (3 lượt) trên 75.37 triệu sự kiện}
 \label{tab:exp-scaleout}
-\begin{tabular}{|l|r|r|r|r|r|c|}
+\begin{tabular}{|l|r|r|r|r|r|r|c|}
 \hline
-\rowcolor{tablehead} \textbf{Cấu hình} & \textbf{Cores} & \textbf{P50 (s)} & \textbf{\texttt{[min, max]}} & \textbf{Speedup} & \textbf{Worker-s} & \textbf{Checksum} \\
+\rowcolor{tablehead} \textbf{Cấu hình} & \textbf{Core} & \textbf{Warm-up} & \textbf{P50 (s)} & \textbf{\texttt{[min, max]}} & \textbf{Speedup} & \textbf{W-s} & \textbf{Checksum} \\
 \hline
-1 worker & 2 & 220.96 & \texttt{[168.89, 249.33]} & 1.00x & 220.96 & Khớp \\ \hline
-2 workers & 4 & 147.96 & \texttt{[93.74, 152.15]} & 1.49x & 295.92 & Khớp \\ \hline
-4 workers & 8 & 99.00 & \texttt{[82.25, 138.74]} & 2.23x & 395.98 & Khớp \\ \hline
-4w + xóa 1 pod ở 50s & 8$\rightarrow$6$\rightarrow$8 & 152.49 & -- & -- & 609.97 & Khớp \\ \hline
+1 worker & 2 & 171.48s & 128.94 & \texttt{[124.28, 135.60]} & 1.00x & 128.94 & 4/4 \\ \hline
+2 workers & 4 & 124.10s & 75.28 & \texttt{[69.51, 77.93]} & 1.71x & 150.57 & 4/4 \\ \hline
+4 workers & 8 & 101.81s & 53.19 & \texttt{[48.06, 57.40]} & 2.42x & 212.74 & 4/4 \\ \hline
+4w + xóa pod (3 lượt) & 8$\rightarrow$6$\rightarrow$8 & 101--104s & 82.01 & \texttt{[75.56, 88.65]} & -- & 328.04 & 3/3 \\ \hline
 \end{tabular}
 \end{table}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{fig08_exp_scaleout_fault.png}
-    \caption{Thời gian thực thi theo số worker kèm kịch bản gây lỗi (trái) và đánh đổi giữa speedup với chi phí worker-seconds (phải).}
+    \caption{Thời gian thực thi warm P50 kèm biên độ \texttt{[min, max]} cho Scale-out và Fault Recovery (trái), cùng đánh đổi giữa speedup với chi phí worker-seconds (phải).}
     \label{fig:exp-scaleout}
 \end{figure}
 
-Tăng từ 1 lên 4 worker rút ngắn 55.2\% thời gian xử lý (220.96s xuống 99.00s, speedup 2.23x), tuy nhiên tổng tài nguyên tiêu thụ tăng 79.2\% (từ 220.96 lên 395.98 worker-seconds). Tốc độ tăng dưới tuyến tính xuất phát từ chi phí shuffle mạng cho hơn 10.2 triệu nhóm, phần xử lý tuần tự/đồng bộ giữa các stage và sự tranh chấp CPU, băng thông đĩa khi cả 4 worker cùng chia sẻ một máy chủ vật lý.
+Tăng từ 1 lên 2 worker đạt speedup \metric{1.71x} (hiệu suất mở rộng 85.6\%, \texttt{worker-seconds} chỉ tăng 16.8\%). Mở rộng lên 4 worker rút ngắn \metric{58.8\%} thời gian xử lý (128.94s xuống 53.19s, speedup \metric{2.42x}) trong khi tổng tài nguyên tiêu thụ tăng 65.0\% (lên 212.74 worker-seconds) do chi phí shuffle mạng cho 10.22 triệu nhóm và tranh chấp CPU/I/O khi 4 container chia sẻ cùng một máy chủ vật lý.
 
-Ở kịch bản chịu lỗi (\texttt{experiments/fault-tolerance/fault\_recovery.log}), diễn biến phục hồi được ghi nhận chi tiết theo thời gian thực:
+Ở kịch bản chịu lỗi 3 lượt (\texttt{experiments/fault-tolerance/fault\_recovery.log}), Kubernetes tự động đưa pod thay thế lên trạng thái \texttt{Ready} chỉ trong \metric{1.92--2.65 giây}. Trích đoạn log thực tế ở lượt 3 khi xóa pod \texttt{spark-worker-95dfb5c56-fsv4t} lúc \texttt{15:55:30 UTC} ngay trong \texttt{stage 10.0}:
 \begin{lstlisting}
-26/12/11 23:53:08 ERROR TaskSchedulerImpl: Lost executor 0 on 10.244.1.11: Worker shutting down
-26/12/11 23:54:28 WARN TaskSetManager: Lost task 25.0 in stage 0.0 (TID 25) (10.244.1.8 executor 1):
-    ConnectionClosedException: Premature end of Content-Length delimited message body
+[inject] 2026-12-12 15:55:30 UTC | TRIGGER stageId=10 activeTasks=1
+[inject] Force-deleted pod: spark-worker-95dfb5c56-fsv4t | Replacement Ready in 2.65s
+26/12/12 15:55:33 ERROR TaskSchedulerImpl: Lost executor 3 on 10.244.1.15: Worker shutting down
+26/12/12 15:55:33 WARN TaskSetManager: Lost task 7.0 in stage 10.0 (TID 56) (10.244.1.15 executor 3)
+26/12/12 15:55:33 WARN TaskSetManager: Lost task 3.0 in stage 10.0 (TID 52) (10.244.1.15 executor 3)
 \end{lstlisting}
-Chỉ 1 giây sau khi pod \texttt{spark-worker-7688c76555-8r72m} bị xóa lúc \texttt{23:53:07 UTC}, Spark Master phát hiện mất \texttt{executor 0}; Kubernetes Deployment tự động khởi tạo pod thay thế \texttt{spark-worker-7688c76555-vchzx} trong 6 giây; DAGScheduler lập lịch tính lại các task thuộc phân vùng bị mất dựa trên lineage RDD. Job hoàn tất trong 152.49s (+54.0\% so với chạy không lỗi) với đầy đủ ba giá trị checksum (\texttt{groups=10,220,236}, \texttt{total\_events=75,367,614}, \texttt{sum\_uniq\_actors=14,451,564}) trùng khớp 100\%.
+Spark lập tức ghi nhận mất \texttt{executor 3} cùng đúng các task đang chạy trên executor đó (\texttt{Lost task 7.0} và \texttt{3.0} thuộc \texttt{stage 10.0}), tự động lập lịch tính lại trên các executor còn lại/mới thay thế. Trên 3 lượt đo warm, thời gian hoàn tất đạt P50 \metric{82.01s} (\texttt{[75.56, 88.65]}, tăng \metric{+54.2\%} so với 53.19s không lỗi) với 3/3 checksum (\texttt{groups=10,220,236}, \texttt{total\_events=75,367,614}, \texttt{sum\_uniq\_actors=14,451,564}) trùng khớp \metric{100\%}.
 
-\section{Thí nghiệm 5: Spark Execution Plan và bằng chứng Data Skew}
-Trích xuất kế hoạch thực thi vật lý (\texttt{experiments/execution-plan/physical\_plan.txt}) cho phép tổng hợp nặng cho thấy Spark chỉ đọc 3/12 cột ở bước \texttt{BatchScan iceberg.gharchive.events\_core (1)} (\texttt{event\_type}, \texttt{actor\_id}, \texttt{repo\_id}), nhưng nút thắt cổ chai nằm ở ba bước \texttt{Exchange} (shuffle dữ liệu qua mạng):
-\begin{enumerate}
-    \item \texttt{Exchange (4)} -- \texttt{hashpartitioning(repo\_id, event\_type, actor\_id, 200)}: phân tán dữ liệu để khử trùng lặp cho \texttt{COUNT(DISTINCT actor\_id)}.
-    \item \texttt{Exchange (7)} -- \texttt{hashpartitioning(repo\_id, event\_type, 200)}: gom nhóm về từng cặp \texttt{(repo\_id, event\_type)}.
-    \item \texttt{Exchange (9)} + \texttt{Sort (10)} -- \texttt{rangepartitioning(events DESC, 200)}: sắp xếp toàn cục kết quả đầu ra.
-\end{enumerate}
+\section{Thí nghiệm 5: Spark Execution Plan, Data Skew và Thống kê Task từng Stage}
+Trích xuất kế hoạch thực thi vật lý (\texttt{experiments/execution-plan/physical\_plan.txt}) cho phép tổng hợp nặng cho thấy Spark chỉ đọc 3/12 cột ở bước \texttt{BatchScan iceberg.gharchive.events\_core (1)} (\texttt{event\_type}, \texttt{actor\_id}, \texttt{repo\_id}), đi qua ba bước \texttt{Exchange}: \texttt{Exchange (4)} (\texttt{hashpartitioning(repo\_id, event\_type, actor\_id, 200)}), \texttt{Exchange (7)} (\texttt{hashpartitioning(repo\_id, event\_type, 200)}) và \texttt{Exchange (9)} + \texttt{Sort (10)} (\texttt{rangepartitioning(events DESC, 200)}).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.82\textwidth]{fig09_exp_key_skew.png}
-    \caption{Phân bố số sự kiện trên mỗi repository (thang log) minh họa hiện tượng key skew cực mạnh ở bước \texttt{Exchange (7)}.}
+    \includegraphics[width=\textwidth]{fig09_exp_key_skew.png}
+    \caption{Key skew dữ liệu gốc trên 6,034,522 \texttt{repo\_id} duy nhất (trái) và thời gian thực thi từng task theo Stage thu thập từ Spark UI REST API (phải).}
     \label{fig:exp-skew}
 \end{figure}
 
-Đo phân bố khóa \texttt{repo\_id} trên toàn bộ 6,112,831 repository (\texttt{skew\_evidence.json}, Hình~\ref{fig:exp-skew}) cho thấy mức độ lệch rất nghiêm trọng: trung vị (P50) chỉ đạt 3 sự kiện/repo, P90 = 15, P99 = 109, nhưng repository nóng nhất (\texttt{frdpzk2/ppub}) đạt \metric{479,024 sự kiện} -- gấp \metric{159,675 lần} trung vị. Riêng Top 10 repository (chủ yếu là kho chạy bot tự động như \texttt{frdpzk2/ppub}, \texttt{CelestiaNFT/Welcome-NFT}, \texttt{iniadittt/iniadittt}) đã chiếm \metric{2,369,194 sự kiện} (\metric{3.14\%} toàn bộ dữ liệu), khiến một số partition ở bước \texttt{Exchange (7)} phải xử lý khối lượng lớn hơn hàng chục nghìn lần partition bình thường, tạo hiệu ứng straggler kéo dài thời gian hoàn thành stage.
+Đo phân bố khóa \texttt{repo\_id} trên toàn bộ \metric{6,034,522 repository duy nhất} (\texttt{skew\_evidence.json}; ít hơn 78,309 so với số cặp \texttt{(repo\_id, repo\_name)} do repo đổi tên) cho thấy dữ liệu gốc lệch rất mạnh: trung vị P50 = 3 sự kiện/repo, P90 = 16, P99 = 110, trong khi repository nóng nhất (\texttt{frdpzk2/ppub}) đạt \metric{479,024 sự kiện} (gấp \metric{159,675 lần} trung vị) và Top 10 repo chiếm \metric{2,369,194 sự kiện} (\metric{3.14\%}).
+
+Tuy nhiên, đối chiếu số liệu thời gian từng task thực tế từ Spark UI REST API (Bảng~\ref{tab:stage-metrics} và Hình~\ref{fig:exp-skew} bên phải) cho thấy \textbf{skew dữ liệu gốc không gây nghẽn tại \texttt{Exchange (7)}}: nhờ Spark thực hiện gộp sơ bộ hai cấp (\texttt{HashAggregate (3)/(5)/(6)}) kết hợp Adaptive Query Execution (AQE tự động gom từ 200 partition xuống 9 và 5 task), dữ liệu shuffle ở \texttt{Stage 5} (\texttt{Exchange (7)}) phân bổ gần như đều tuyệt đối (44.7--45.6 MB/task, tỷ lệ \texttt{Max/P50} chỉ \metric{1.02x}). Chi phí lớn nhất thực tế nằm ở \texttt{Stage 0} (299.6s tổng executor time, \texttt{Max/P50 = 4.16x} do kích thước tệp Parquet giữa các ngày chênh từ 46 đến 210 MB) và lượng shuffle \texttt{529.2 MB} qua \texttt{Exchange (4)}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Thống kê thời gian thực thi từng task theo Stage (Spark UI REST API, 2 workers)}
+\label{tab:stage-metrics}
+\begin{tabular}{|l|L{4.2cm}|r|c|r|r|r|}
+\hline
+\rowcolor{tablehead} \textbf{Stage} & \textbf{Nội dung chính} & \textbf{Tasks} & \textbf{Shuffle R / W} & \textbf{P50} & \textbf{Max} & \textbf{Max/P50} \\
+\hline
+Stage 0 & Scan Parquet (\texttt{606.2 MB}) + \texttt{Agg (3)} & 30 & 0 / \texttt{529.2 MB} & 7.64s & 31.76s & \textbf{4.16x} \\ \hline
+Stage 2 & Đọc \texttt{Exchange (4)} + \texttt{Agg (5)/(6)} (AQE) & 9 & \texttt{529.2} / \texttt{182.5 MB} & 13.64s & 21.92s & \textbf{1.61x} \\ \hline
+Stage 5 & Đọc \texttt{Exchange (7)} + \texttt{Agg (8)} (AQE) & 5 & \texttt{182.5 MB} / 0 & 17.69s & 18.12s & \textbf{1.02x} \\ \hline
+\end{tabular}
+\end{table}
 
 % ============================================================================
 % CHƯƠNG 6
@@ -590,8 +628,8 @@ Nhóm đã hoàn thiện và kiểm chứng hệ thống lưu trữ, xử lý v�
 \begin{itemize}
     \item Triển khai trọn vẹn kiến trúc \texttt{GH Archive $\rightarrow$ Ingestion $\rightarrow$ MinIO $\rightarrow$ Spark 3.5.4 $\rightarrow$ Iceberg/Parquet $\rightarrow$ Trino 464 $\rightarrow$ Superset 4.0.2} trên cụm Kubernetes, kèm hướng dẫn tái lập đầy đủ cho cả hai cấu hình 16 GB và 32 GB+ RAM (\texttt{docs/setup.md}).
     \item Tự thu thập và chuẩn hóa 30.557 GiB Raw JSON (360 tệp, 75.37 triệu sự kiện, 0 dòng lỗi) sang 4 bảng Iceberg Silver, giảm 91.0\% dung lượng bảng chính và tăng tốc truy vấn tới 12.45 lần.
-    \item Hoàn thiện đầy đủ 5 nhóm phân tích trên Trino, đề xuất chỉ số CMHI khử nhiễu bot-fork hiệu quả và xây dựng Dashboard Superset gồm 7 biểu đồ trực quan có gói export tái sử dụng.
-    \item Thực hiện đủ 5 thí nghiệm định lượng có nhật ký, dữ liệu đo và đối chiếu checksum khớp 100\%, làm rõ các bài toán kỹ thuật cốt lõi của hệ thống phân tán: nén cột, đánh đổi phân vùng, khả năng mở rộng, phục hồi lỗi pod và key skew trong shuffle.
+    \item Hoàn thiện đầy đủ 5 nhóm phân tích trên Trino, đề xuất chỉ số CHI loại bỏ \texttt{WatchEvent}/\texttt{ForkEvent} ngay từ đầu và xây dựng Dashboard Superset gồm 7 biểu đồ trực quan kèm script tái lập 7 bảng Gold (\texttt{sql/create\_gold\_tables.py}) và gói export.
+    \item Thực hiện đủ 5 thí nghiệm định lượng có nhật ký sạch (0 lỗi \texttt{Lost executor} ở Scale-out), thống kê thời gian từng task từ Spark UI, 3 lượt kiểm chứng phục hồi pod đúng stage shuffle và đối chiếu checksum khớp 100\%.
 \end{itemize}
 
 \section{Hạn chế hiện tại}
