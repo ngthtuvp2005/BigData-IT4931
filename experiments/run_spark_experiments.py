@@ -8,6 +8,7 @@ import json
 import os
 import statistics
 import time
+import urllib.request
 from typing import Callable, List, Tuple
 
 from pyspark.sql import SparkSession, functions as F, types as T
@@ -21,6 +22,7 @@ def parse_args() -> argparse.Namespace:
         choices=["json-vs-parquet", "partitioning", "data-scale", "scale-out", "fault-tolerance", "execution-plan"],
     )
     p.add_argument("--runs", type=int, default=3, help="Number of timed repetitions (default: 3)")
+    p.add_argument("--warmup", type=int, default=0, help="Number of untimed warm-up runs before measurement (default: 0)")
     p.add_argument("--workers-label", type=int, default=2, help="Number of Spark workers for logging/worker-seconds")
     p.add_argument("--start-date", default="2025-01-01")
     p.add_argument("--end-date", default="2025-01-15")
@@ -312,6 +314,60 @@ def exp_data_scale(spark: SparkSession, args: argparse.Namespace) -> None:
     write_json(os.path.join(args.out_dir, "data_scale.json"), {"experiment": "data-scale", "workers": args.workers_label, "slices": slices})
 
 
+def fetch_stage_task_metrics(spark: SparkSession) -> list:
+    """Fetch per-stage task runtime/shuffle distributions from local Spark UI REST API (port 4040)."""
+    app_id = spark.sparkContext.applicationId
+    url = f"http://127.0.0.1:4040/api/v1/applications/{app_id}/stages?details=true"
+    try:
+        with urllib.request.urlopen(url, timeout=15) as resp:
+            stages = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        return [{"error": str(exc)}]
+
+    out = []
+    for st in sorted(stages, key=lambda x: (x.get("stageId", -1), x.get("attemptId", 0))):
+        tasks = list((st.get("tasks") or {}).values())
+        runtimes = sorted(int(t.get("duration", 0)) for t in tasks if t.get("status") == "SUCCESS")
+        shuf_read = sorted(int((t.get("taskMetrics") or {}).get("shuffleReadMetrics", {}).get("remoteBytesRead", 0))
+                           + int((t.get("taskMetrics") or {}).get("shuffleReadMetrics", {}).get("localBytesRead", 0))
+                           for t in tasks if t.get("status") == "SUCCESS")
+
+        def pct(arr, p):
+            if not arr:
+                return 0
+            idx = min(len(arr) - 1, max(0, int(round((len(arr) - 1) * p))))
+            return arr[idx]
+
+        out.append({
+            "stageId": st.get("stageId"),
+            "attemptId": st.get("attemptId"),
+            "name": st.get("name"),
+            "status": st.get("status"),
+            "numTasks": st.get("numTasks"),
+            "numCompleteTasks": st.get("numCompleteTasks"),
+            "numFailedTasks": st.get("numFailedTasks"),
+            "executorRunTimeMs": st.get("executorRunTime"),
+            "inputBytes": st.get("inputBytes"),
+            "shuffleReadBytes": st.get("shuffleReadBytes"),
+            "shuffleWriteBytes": st.get("shuffleWriteBytes"),
+            "taskDurationMs": {
+                "min": pct(runtimes, 0.0),
+                "p25": pct(runtimes, 0.25),
+                "p50": pct(runtimes, 0.50),
+                "p75": pct(runtimes, 0.75),
+                "p95": pct(runtimes, 0.95),
+                "max": pct(runtimes, 1.0),
+                "max_to_p50_ratio": round(pct(runtimes, 1.0) / max(pct(runtimes, 0.50), 1), 2),
+            },
+            "taskShuffleReadBytes": {
+                "p50": pct(shuf_read, 0.50),
+                "p95": pct(shuf_read, 0.95),
+                "max": pct(shuf_read, 1.0),
+            },
+        })
+    return out
+
+
 def exp_scale_or_fault(spark: SparkSession, args: argparse.Namespace) -> None:
     """Heavy aggregation across all data for scale-out (1->2->4 workers) or fault-tolerance (kill 1 worker)."""
     ns = args.namespace
@@ -333,20 +389,32 @@ def exp_scale_or_fault(spark: SparkSession, args: argparse.Namespace) -> None:
         )
         return {k: int(res[k] or 0) for k in res.asDict().keys()}
 
-    print(f"[exp] Running {args.experiment} with workers={args.workers_label}, runs={args.runs}", flush=True)
+    print(f"[exp] Running {args.experiment} with workers={args.workers_label}, warmup={args.warmup}, runs={args.runs}", flush=True)
+    warmup_times: List[float] = []
+    for wi in range(args.warmup):
+        t0 = time.perf_counter()
+        _ = heavy_agg()
+        wdt = round(time.perf_counter() - t0, 3)
+        warmup_times.append(wdt)
+        print(f"  [warmup {wi+1}/{args.warmup}] {wdt:.3f}s", flush=True)
+
     times, checksum = time_fn(heavy_agg, args.runs)
+    stage_metrics = fetch_stage_task_metrics(spark)
     payload = {
         "experiment": args.experiment,
         "workers": args.workers_label,
+        "warmup_runs": args.warmup,
+        "warmup_times_sec": warmup_times,
         "timing": summarize_times(times, args.workers_label),
         "checksum": checksum,
+        "stage_metrics": stage_metrics,
     }
     fname = f"{args.experiment}_w{args.workers_label}.json"
     write_json(os.path.join(args.out_dir, fname), payload)
 
 
 def exp_execution_plan(spark: SparkSession, args: argparse.Namespace) -> None:
-    """Capture Spark formatted physical plan + key-skew evidence on repo_id and event_type."""
+    """Capture Spark formatted physical plan + key-skew evidence + stage task duration metrics."""
     ns = args.namespace
     df = spark.table(f"iceberg.{ns}.events_core")
     agg_df = (
@@ -364,19 +432,26 @@ def exp_execution_plan(spark: SparkSession, args: argparse.Namespace) -> None:
     with open(plan_path, "w", encoding="utf-8") as f:
         f.write(plan_str)
 
-    # Quantify natural key skew on repo_id (top 10 hottest repos vs median/p99 repo)
-    repo_counts = df.groupBy("repo_id", "repo_name").agg(F.count("*").alias("events"))
+    # Execute aggregation once so Spark UI records actual per-stage task timings
+    _ = agg_df.limit(10).collect()
+    stage_metrics = fetch_stage_task_metrics(spark)
+
+    # Quantify natural key skew grouped strictly by repo_id (avoid double-counting renamed repos)
+    repo_counts = df.groupBy("repo_id").agg(F.count("*").alias("events"), F.max("repo_name").alias("repo_name"))
     quantiles = repo_counts.approxQuantile("events", [0.5, 0.9, 0.99, 0.999], 0.001)
     top_repos = [r.asDict() for r in repo_counts.orderBy(F.desc("events")).limit(10).collect()]
     total_events = df.count()
-    total_repos = repo_counts.count()
+    total_distinct_repo_ids = repo_counts.count()
+    total_repo_name_pairs = df.select("repo_id", "repo_name").distinct().count()
 
     write_json(
         os.path.join(args.out_dir, "skew_evidence.json"),
         {
             "experiment": "execution-plan",
             "total_events": total_events,
-            "total_repos": total_repos,
+            "total_repos": total_distinct_repo_ids,
+            "total_repo_name_pairs": total_repo_name_pairs,
+            "renamed_repo_extra_pairs": total_repo_name_pairs - total_distinct_repo_ids,
             "repo_event_quantiles": {
                 "p50": quantiles[0],
                 "p90": quantiles[1],
@@ -385,6 +460,7 @@ def exp_execution_plan(spark: SparkSession, args: argparse.Namespace) -> None:
             },
             "top_10_hottest_repos": top_repos,
             "plan_file": plan_path,
+            "stage_task_metrics": stage_metrics,
         },
     )
 

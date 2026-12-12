@@ -1,21 +1,1378 @@
 {
   "experiment": "scale-out",
   "workers": 2,
+  "warmup_runs": 1,
+  "warmup_times_sec": [
+    124.099
+  ],
   "timing": {
-    "runs": 3,
+    "runs": 4,
     "times_sec": [
-      147.962,
-      93.735,
-      152.15
+      77.656,
+      77.93,
+      72.911,
+      69.505
     ],
-    "p50_sec": 147.962,
-    "min_sec": 93.735,
-    "max_sec": 152.15,
-    "worker_seconds": 295.924
+    "p50_sec": 75.284,
+    "min_sec": 69.505,
+    "max_sec": 77.93,
+    "worker_seconds": 150.568
   },
   "checksum": {
     "groups": 10220236,
     "total_events": 75367614,
     "sum_uniq_actors": 14451564
-  }
+  },
+  "stage_metrics": [
+    {
+      "stageId": 0,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 30,
+      "numCompleteTasks": 30,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 236579,
+      "inputBytes": 606172639,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 529237310,
+      "taskDurationMs": {
+        "min": 1202,
+        "p25": 3093,
+        "p50": 6225,
+        "p75": 8600,
+        "p95": 26441,
+        "max": 26544,
+        "max_to_p50_ratio": 4.26
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 1,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 2,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 9,
+      "numCompleteTasks": 9,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 104107,
+      "inputBytes": 0,
+      "shuffleReadBytes": 529237310,
+      "shuffleWriteBytes": 182493206,
+      "taskDurationMs": {
+        "min": 2032,
+        "p25": 9978,
+        "p50": 10447,
+        "p75": 15468,
+        "p95": 15806,
+        "max": 15806,
+        "max_to_p50_ratio": 1.51
+      },
+      "taskShuffleReadBytes": {
+        "p50": 63497421,
+        "p95": 63627244,
+        "max": 63627244
+      }
+    },
+    {
+      "stageId": 3,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 4,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 5,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 5,
+      "numCompleteTasks": 5,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 49136,
+      "inputBytes": 0,
+      "shuffleReadBytes": 182493206,
+      "shuffleWriteBytes": 359,
+      "taskDurationMs": {
+        "min": 498,
+        "p25": 12266,
+        "p50": 12375,
+        "p75": 12744,
+        "p95": 12748,
+        "max": 12748,
+        "max_to_p50_ratio": 1.03
+      },
+      "taskShuffleReadBytes": {
+        "p50": 44724329,
+        "p95": 45615739,
+        "max": 45615739
+      }
+    },
+    {
+      "stageId": 6,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 7,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 8,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 5,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 9,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 1,
+      "numCompleteTasks": 1,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 78,
+      "inputBytes": 0,
+      "shuffleReadBytes": 359,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 425,
+        "p25": 425,
+        "p50": 425,
+        "p75": 425,
+        "p95": 425,
+        "max": 425,
+        "max_to_p50_ratio": 1.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 359,
+        "p95": 359,
+        "max": 359
+      }
+    },
+    {
+      "stageId": 10,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 30,
+      "numCompleteTasks": 30,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 160245,
+      "inputBytes": 606172639,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 529237310,
+      "taskDurationMs": {
+        "min": 1287,
+        "p25": 4182,
+        "p50": 5904,
+        "p75": 7141,
+        "p95": 7984,
+        "max": 8531,
+        "max_to_p50_ratio": 1.44
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 11,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 12,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 9,
+      "numCompleteTasks": 9,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 88881,
+      "inputBytes": 0,
+      "shuffleReadBytes": 529237310,
+      "shuffleWriteBytes": 182430076,
+      "taskDurationMs": {
+        "min": 2103,
+        "p25": 9543,
+        "p50": 10567,
+        "p75": 10903,
+        "p95": 13629,
+        "max": 13629,
+        "max_to_p50_ratio": 1.29
+      },
+      "taskShuffleReadBytes": {
+        "p50": 63497421,
+        "p95": 63627244,
+        "max": 63627244
+      }
+    },
+    {
+      "stageId": 13,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 14,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 15,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 5,
+      "numCompleteTasks": 5,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 35990,
+      "inputBytes": 0,
+      "shuffleReadBytes": 182430076,
+      "shuffleWriteBytes": 359,
+      "taskDurationMs": {
+        "min": 467,
+        "p25": 8728,
+        "p50": 9119,
+        "p75": 9151,
+        "p95": 9246,
+        "max": 9246,
+        "max_to_p50_ratio": 1.01
+      },
+      "taskShuffleReadBytes": {
+        "p50": 44706276,
+        "p95": 45606909,
+        "max": 45606909
+      }
+    },
+    {
+      "stageId": 16,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 17,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 18,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 5,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 19,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 1,
+      "numCompleteTasks": 1,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 88,
+      "inputBytes": 0,
+      "shuffleReadBytes": 359,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 292,
+        "p25": 292,
+        "p50": 292,
+        "p75": 292,
+        "p95": 292,
+        "max": 292,
+        "max_to_p50_ratio": 1.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 359,
+        "p95": 359,
+        "max": 359
+      }
+    },
+    {
+      "stageId": 20,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 30,
+      "numCompleteTasks": 30,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 158088,
+      "inputBytes": 606172639,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 529237310,
+      "taskDurationMs": {
+        "min": 1278,
+        "p25": 3320,
+        "p50": 5811,
+        "p75": 6798,
+        "p95": 8427,
+        "max": 9122,
+        "max_to_p50_ratio": 1.57
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 21,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 22,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 9,
+      "numCompleteTasks": 9,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 92049,
+      "inputBytes": 0,
+      "shuffleReadBytes": 529237310,
+      "shuffleWriteBytes": 182509505,
+      "taskDurationMs": {
+        "min": 2306,
+        "p25": 8948,
+        "p50": 10358,
+        "p75": 12754,
+        "p95": 13533,
+        "max": 13533,
+        "max_to_p50_ratio": 1.31
+      },
+      "taskShuffleReadBytes": {
+        "p50": 63497421,
+        "p95": 63627244,
+        "max": 63627244
+      }
+    },
+    {
+      "stageId": 23,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 24,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 25,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 5,
+      "numCompleteTasks": 5,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 32261,
+      "inputBytes": 0,
+      "shuffleReadBytes": 182509505,
+      "shuffleWriteBytes": 359,
+      "taskDurationMs": {
+        "min": 596,
+        "p25": 7816,
+        "p50": 7953,
+        "p75": 8168,
+        "p95": 8358,
+        "max": 8358,
+        "max_to_p50_ratio": 1.05
+      },
+      "taskShuffleReadBytes": {
+        "p50": 44705184,
+        "p95": 45627958,
+        "max": 45627958
+      }
+    },
+    {
+      "stageId": 26,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 27,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 28,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 5,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 29,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 1,
+      "numCompleteTasks": 1,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 24,
+      "inputBytes": 0,
+      "shuffleReadBytes": 359,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 78,
+        "p25": 78,
+        "p50": 78,
+        "p75": 78,
+        "p95": 78,
+        "max": 78,
+        "max_to_p50_ratio": 1.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 359,
+        "p95": 359,
+        "max": 359
+      }
+    },
+    {
+      "stageId": 30,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 30,
+      "numCompleteTasks": 30,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 150193,
+      "inputBytes": 606172639,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 529237310,
+      "taskDurationMs": {
+        "min": 1198,
+        "p25": 3783,
+        "p50": 5223,
+        "p75": 6757,
+        "p95": 7798,
+        "max": 8244,
+        "max_to_p50_ratio": 1.58
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 31,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 32,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 9,
+      "numCompleteTasks": 9,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 82522,
+      "inputBytes": 0,
+      "shuffleReadBytes": 529237310,
+      "shuffleWriteBytes": 182456283,
+      "taskDurationMs": {
+        "min": 2163,
+        "p25": 7980,
+        "p50": 8280,
+        "p75": 11993,
+        "p95": 13476,
+        "max": 13476,
+        "max_to_p50_ratio": 1.63
+      },
+      "taskShuffleReadBytes": {
+        "p50": 63497421,
+        "p95": 63627244,
+        "max": 63627244
+      }
+    },
+    {
+      "stageId": 33,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 34,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 35,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 5,
+      "numCompleteTasks": 5,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 32582,
+      "inputBytes": 0,
+      "shuffleReadBytes": 182456283,
+      "shuffleWriteBytes": 359,
+      "taskDurationMs": {
+        "min": 275,
+        "p25": 7772,
+        "p50": 7900,
+        "p75": 8477,
+        "p95": 8527,
+        "max": 8527,
+        "max_to_p50_ratio": 1.08
+      },
+      "taskShuffleReadBytes": {
+        "p50": 44718191,
+        "p95": 45607914,
+        "max": 45607914
+      }
+    },
+    {
+      "stageId": 36,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 37,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 38,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 5,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 39,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 1,
+      "numCompleteTasks": 1,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 210,
+      "inputBytes": 0,
+      "shuffleReadBytes": 359,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 333,
+        "p25": 333,
+        "p50": 333,
+        "p75": 333,
+        "p95": 333,
+        "max": 333,
+        "max_to_p50_ratio": 1.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 359,
+        "p95": 359,
+        "max": 359
+      }
+    },
+    {
+      "stageId": 40,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 30,
+      "numCompleteTasks": 30,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 145927,
+      "inputBytes": 606172639,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 529237310,
+      "taskDurationMs": {
+        "min": 923,
+        "p25": 3151,
+        "p50": 5087,
+        "p75": 6441,
+        "p95": 8721,
+        "max": 9224,
+        "max_to_p50_ratio": 1.81
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 41,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 42,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 9,
+      "numCompleteTasks": 9,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 77976,
+      "inputBytes": 0,
+      "shuffleReadBytes": 529237310,
+      "shuffleWriteBytes": 182432561,
+      "taskDurationMs": {
+        "min": 2058,
+        "p25": 8724,
+        "p50": 8942,
+        "p75": 9212,
+        "p95": 11707,
+        "max": 11707,
+        "max_to_p50_ratio": 1.31
+      },
+      "taskShuffleReadBytes": {
+        "p50": 63497421,
+        "p95": 63627244,
+        "max": 63627244
+      }
+    },
+    {
+      "stageId": 43,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 44,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 45,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 5,
+      "numCompleteTasks": 5,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 32773,
+      "inputBytes": 0,
+      "shuffleReadBytes": 182432561,
+      "shuffleWriteBytes": 359,
+      "taskDurationMs": {
+        "min": 301,
+        "p25": 7926,
+        "p50": 7929,
+        "p75": 8413,
+        "p95": 8659,
+        "max": 8659,
+        "max_to_p50_ratio": 1.09
+      },
+      "taskShuffleReadBytes": {
+        "p50": 44690708,
+        "p95": 45599465,
+        "max": 45599465
+      }
+    },
+    {
+      "stageId": 46,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 47,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 48,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "SKIPPED",
+      "numTasks": 5,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 49,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:378",
+      "status": "COMPLETE",
+      "numTasks": 1,
+      "numCompleteTasks": 1,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 61,
+      "inputBytes": 0,
+      "shuffleReadBytes": 359,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 90,
+        "p25": 90,
+        "p50": 90,
+        "p75": 90,
+        "p95": 90,
+        "max": 90,
+        "max_to_p50_ratio": 1.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 359,
+        "p95": 359,
+        "max": 359
+      }
+    }
+  ]
 }

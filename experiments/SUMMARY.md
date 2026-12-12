@@ -1,10 +1,14 @@
 # Kết quả thí nghiệm hệ thống
 
-Các thí nghiệm được chạy trên cụm Kubernetes `kind` 2 node (máy host 20 luồng CPU, 16 GB RAM; WSL 2 cấp 11 GB RAM / 12 CPU) với tập dữ liệu 15 ngày GH Archive (75,367,614 sự kiện, 30.557 GiB raw `.json.gz`). Mỗi phép đo chạy lặp 3 lần để lấy trung vị (P50), khoảng `[min, max]`, tính thêm `worker-seconds` và đối chiếu kết quả đầu ra để đảm bảo không sai lệch.
+Các thí nghiệm được chạy trên cụm Kubernetes `kind` 2 node (máy host 20 luồng CPU, 16 GB RAM; WSL 2 cấp 11 GB RAM / 12 CPU) với tập dữ liệu 15 ngày GH Archive (75,367,614 sự kiện trên 6,034,522 `repo_id` duy nhất, 30.557 GiB raw `.json.gz`).
+
+Lưu ý về cấu hình executor theo từng đợt đo:
+- **Đợt 1 (`batch1.log` — JSON vs Parquet, Partitioning, Data Scale):** chạy với 2 Spark worker, cấu hình executor `4 cores / 1500 MB` (mỗi phép đo chạy lặp 3 lần lấy P50 và `[min, max]`).
+- **Đợt 2 (`scale_out.log`, `fault_recovery.log`, `execution-plan` — Scale-out, Fault Tolerance, Task Metrics):** chạy với worker `2 cores / 1200 MB` (`--executor-memory 1000m`, giới hạn pod `1900Mi`) để chạy ổn định khi mở rộng lên 4 worker mà không có lỗi `Lost executor`. Scale-out chạy **5 lượt** mỗi cấu hình (1 lượt warm-up loại khỏi thống kê + 4 lượt đo chính thức); Fault Tolerance chạy **3 lượt** độc lập (mỗi lượt chạy 1 lượt warm-up trước, sau đó xóa nóng 1 pod worker ở lượt đo warm đúng lúc stage shuffle đang `ACTIVE`).
 
 ## 1. Raw JSON vs Iceberg/Parquet (`experiments/json-vs-parquet/`)
 
-Đo tốc độ truy vấn trên 2 ngày (`2025-01-01` đến `2025-01-02`, 8,587,249 bản ghi; raw `.json.gz` = 3,453.8 MB / 48 file, Iceberg `events_core` = 321.8 MB / 2 file, chạy với 2 Spark worker):
+Đo trên lát cắt 2 ngày (`2025-01-01` đến `2025-01-02`, 8,587,249 bản ghi; raw `.json.gz` = 3,453.8 MB / 48 file, Iceberg `events_core` = 321.8 MB / 2 file; 2 worker × `4 cores / 1500 MB`):
 
 | Chỉ số | Raw JSON (`.json.gz`) | Iceberg / Parquet (Snappy) | So sánh | Khớp kết quả |
 |---|---:|---:|---:|---|
@@ -14,11 +18,11 @@ Các thí nghiệm được chạy trên cụm Kubernetes `kind` 2 node (máy ho
 | Q2 (`COUNT(DISTINCT actor_id, repo_id)`) - P50 | 64.44s `[61.11, 66.09]` | 10.51s `[9.69, 12.85]` | Nhanh hơn 6.13x | Khớp (`8,587,249 / 842,119 / 1,225,065`) |
 | Q2 - Thông lượng quét | 133,258 rows/s (53.6 MB/s) | 816,977 rows/s (30.6 MB/s*) | Cao hơn 6.13x | Khớp |
 
-*Chú thích:* Với Iceberg/Parquet, tổng kích thước bảng 2 ngày chỉ 321.8 MB và Spark chỉ đọc đúng 1-3 cột cần dùng, nên tốc độ xử lý theo số bản ghi cao hơn nhiều lần trong khi lượng byte đọc từ đĩa nhỏ hơn hẳn so với raw `.json.gz` (phải giải nén toàn bộ và parse từng dòng JSON).
+*Chú thích:* Với Iceberg/Parquet, tổng kích thước bảng 2 ngày chỉ 321.8 MB và Spark chỉ đọc đúng 1-3 cột cần dùng, nên tốc độ xử lý theo số bản ghi cao hơn nhiều lần trong khi lượng byte đọc từ đĩa nhỏ hơn hẳn so với raw `.json.gz`.
 
 ## 2. Partitioning (`experiments/partitioning/`)
 
-So sánh trên cùng 6 ngày (`2025-01-01` đến `2025-01-06`) giữa Layout A (`event_date`) và Layout B (`event_date, event_type`):
+So sánh trên cùng 6 ngày (`2025-01-01` đến `2025-01-06`, 2 worker × `4 cores / 1500 MB`) giữa Layout A (`event_date`) và Layout B (`event_date, event_type`):
 
 | Chỉ số (6 ngày `01-01..01-06`) | Layout A (`event_date`) | Layout B (`event_date, event_type`) | Nhận xét |
 |---|---:|---:|---|
@@ -33,7 +37,7 @@ Kết quả của cả hai truy vấn trên hai layout khớp nhau hoàn toàn (
 
 ## 3. Data Scale (`experiments/data-scale/`)
 
-Chạy truy vấn `GROUP BY repo_id` tính `COUNT(*)` và `COUNT(DISTINCT actor_id)`, lọc các repo có từ 50 sự kiện trở lên (2 worker):
+Chạy truy vấn `GROUP BY repo_id` tính `COUNT(*)` và `COUNT(DISTINCT actor_id)`, lọc các repo có từ 50 sự kiện trở lên (2 worker × `4 cores / 1500 MB`):
 
 | Mức dữ liệu | Số ngày | Số sự kiện | Số repo >= 50 sự kiện | P50 (s) | `[min, max]` (s) | Tỷ lệ dữ liệu / thời gian |
 |---|---:|---:|---:|---:|---:|---|
@@ -45,25 +49,31 @@ Khi dữ liệu tăng 5.65 lần, thời gian chạy chỉ tăng 1.73 lần vì 
 
 ## 4. Scale-out và Fault Tolerance (`experiments/scale-out/`, `experiments/fault-tolerance/`)
 
-Chạy phép tổng hợp `GROUP BY repo_id, event_type` kèm `COUNT(DISTINCT actor_id)` trên toàn bộ 75,367,614 bản ghi (10,220,236 nhóm; tổng `uniq_actors` = 14,451,564):
+Chạy phép tổng hợp `GROUP BY repo_id, event_type` kèm `COUNT(DISTINCT actor_id)` trên toàn bộ 75,367,614 bản ghi (10,220,236 nhóm; tổng `uniq_actors` = 14,451,564; cấu hình worker `2 cores / 1000 MB` executor). Scale-out chạy **5 lượt** (bỏ lượt warm-up đầu, `0` lỗi `Lost executor` trên toàn bộ `scale_out.log`); Fault Tolerance chạy **3 lượt** warm (so sánh trực tiếp warm-vs-warm với P50 của 4 worker):
 
-| Cấu hình | Cores | P50 (s) | `[min, max]` (s) | Speedup | Worker-seconds | Khớp checksum |
-|---|---:|---:|---:|---:|---:|---|
-| 1 worker | 2 | 220.96s | `[168.89, 249.33]` | 1.00x | 220.96 | Đạt |
-| 2 workers | 4 | 147.96s | `[93.74, 152.15]` | 1.49x | 295.92 (+33.9%) | Đạt |
-| 4 workers | 8 | 99.00s | `[82.25, 138.74]` | 2.23x | 395.98 (+79.2%) | Đạt |
-| 4 workers + xóa 1 pod ở giây 50 | 8->6->8 | 152.49s | - | - | 609.97 (+54.0% thời gian) | Đạt |
+| Cấu hình | Cores | Warm-up (bỏ) | P50 warm (s) | `[min, max]` (s) | Speedup | Worker-seconds | Khớp checksum |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 1 worker | 2 | 171.48s | 128.94s | `[124.28, 135.60]` | 1.00x | 128.94 | Đạt (4/4) |
+| 2 workers | 4 | 124.10s | 75.28s | `[69.51, 77.93]` | 1.71x | 150.57 (+16.8%) | Đạt (4/4) |
+| 4 workers | 8 | 101.81s | 53.19s | `[48.06, 57.40]` | 2.42x | 212.74 (+65.0%) | Đạt (4/4) |
+| 4 workers + xóa 1 pod ở stage shuffle (3 lượt) | 8->6->8 | 101.3-103.8s | 82.01s | `[75.56, 88.65]` | - | 328.04 (+54.2% thời gian) | Đạt (3/3) |
 
 Nhận xét:
-- Tăng từ 1 lên 4 worker giúp giảm 55.2% thời gian chạy (220.96s xuống 99.00s), speedup đạt 2.23x nhưng tổng tài nguyên tiêu thụ tăng lên 395.98 worker-seconds. Nguyên nhân là chi phí shuffle qua mạng cho hơn 10.2 triệu nhóm, phần xử lý tuần tự/đồng bộ giữa các stage, và tranh chấp CPU/ổ đĩa vì các container chạy chung trên 1 máy.
-- Trong thí nghiệm gây lỗi ([fault_recovery.log](fault-tolerance/fault_recovery.log)): ở giây thứ 50 (`23:53:07 UTC`), xóa nóng pod `spark-worker-7688c76555-8r72m` bằng `kubectl delete pod --grace-period=0 --force`. Sau 1 giây (`23:53:08 UTC`), Spark báo `ERROR TaskSchedulerImpl: Lost executor 0 on 10.244.1.11: Worker shutting down`. Kubernetes tự tạo pod mới `spark-worker-7688c76555-vchzx` trong 6 giây; Spark phát hiện `Lost task 25.0 in stage 0.0`, tính lại các task bị mất và hoàn thành trong 152.49s (+54.0% so với lúc không lỗi) với checksum trùng khớp hoàn toàn.
+- Tăng từ 1 lên 2 worker đạt speedup **1.71x** (hiệu suất mở rộng 85.6%, `worker-seconds` chỉ tăng 16.8%). Tăng lên 4 worker rút ngắn **58.8%** thời gian chạy (128.94s xuống 53.19s, speedup **2.42x**) trong khi `worker-seconds` tăng 65.0% do chi phí shuffle qua mạng cho 10.22 triệu nhóm và tranh chấp CPU/I/O khi 4 container chạy chung trên 1 máy vật lý.
+- Trong thí nghiệm chịu lỗi 3 lượt ([fault_recovery.log](fault-tolerance/fault_recovery.log)): ở mỗi lượt, watcher truy vấn Spark UI REST API (`port 4040`) xác nhận lượt đo warm đã vào stage shuffle (`stageId=9` ở lượt 1, 2 và `stageId=10` ở lượt 3) rồi xóa nóng 1 pod `spark-worker` bằng `kubectl delete pod --grace-period=0 --force`. Kubernetes đưa pod thay thế lên trạng thái `Ready` trong **1.92–2.65 giây**. Riêng ở lượt 3 (`15:55:30 UTC`), Spark ghi nhận `ERROR TaskSchedulerImpl: Lost executor 3 on 10.244.1.15: Worker shutting down` và `WARN TaskSetManager: Lost task 7.0 / 3.0 in stage 10.0 (10.244.1.15 executor 3)`, tự động chạy lại các task bị mất trên cụm và hoàn tất trong **82.01s** P50 (`[75.56, 88.65]`, +54.2% so với 53.19s không lỗi) với 3/3 checksum trùng khớp 100%.
 
-## 5. Spark Execution Plan và Data Skew (`experiments/execution-plan/`)
+## 5. Spark Execution Plan, Data Skew và Thống kê Task từng Stage (`experiments/execution-plan/`)
 
-Từ [physical_plan.txt](execution-plan/physical_plan.txt) và [skew_evidence.json](execution-plan/skew_evidence.json):
+Từ [physical_plan.txt](execution-plan/physical_plan.txt) và [skew_evidence.json](execution-plan/skew_evidence.json) (đo bằng 2 worker × `2 cores / 1000 MB`, trích xuất trực tiếp `stage_task_metrics` từ Spark UI REST API):
 - `BatchScan iceberg.gharchive.events_core (1)` chỉ đọc 3/12 cột (`event_type`, `actor_id`, `repo_id`).
-- Phần tốn chi phí nhất là 3 bước `Exchange` (shuffle):
-  - `Exchange (4)`: `hashpartitioning(repo_id, event_type, actor_id, 200)` để khử trùng lặp cho `COUNT(DISTINCT actor_id)`.
-  - `Exchange (7)`: `hashpartitioning(repo_id, event_type, 200)` để gom kết quả về từng cặp `(repo_id, event_type)`.
-  - `Exchange (9)` + `Sort (10)`: `rangepartitioning(events DESC, 200)` để sắp xếp kết quả.
-- Dữ liệu trên 6,112,831 repo bị lệch mạnh: trung vị chỉ có 3 sự kiện/repo (P90 = 15, P99 = 109), trong khi repo nhiều nhất (`frdpzk2/ppub`) có 479,024 sự kiện (gấp 159,675 lần trung vị). Top 10 repo (phần lớn là repo chạy bot tự động) tạo ra 2,369,194 sự kiện (chiếm 3.14% toàn bộ dữ liệu), gây lệch tải ở bước `Exchange (7)`.
+- Kế hoạch thực thi gồm 3 bước `Exchange`: `Exchange (4)` (`hashpartitioning(repo_id, event_type, actor_id, 200)`), `Exchange (7)` (`hashpartitioning(repo_id, event_type, 200)`) và `Exchange (9)` + `Sort (10)` (`rangepartitioning(events DESC, 200)`).
+- Dữ liệu gốc trên **6,034,522 `repo_id` duy nhất** (6,112,831 cặp `(repo_id, repo_name)` do 78,309 trường hợp đổi tên/chuyển tổ chức) có độ lệch rất mạnh: trung vị P50 = 3 sự kiện/repo (P90 = 16, P99 = 110), trong khi repo nóng nhất (`frdpzk2/ppub`) có **479,024** sự kiện (gấp 159,675 lần trung vị) và Top 10 repo chiếm 2,369,194 sự kiện (3.14%).
+- Tuy nhiên, đo thời gian từng task thực tế từ Spark UI cho thấy **skew không gây nghẽn ở `Exchange (7)`** nhờ cơ chế gộp sơ bộ 2 cấp (`HashAggregate (3)/(5)/(6)`) kết hợp Adaptive Query Execution (AQE tự động gom 200 partition xuống 9 và 5 task):
+
+| Stage | Nội dung chính | Số task | Shuffle Read / Write | Task P50 | Task Max | Tỷ lệ Max / P50 |
+|---|---|---:|---|---:|---:|---:|
+| Stage 0 | Scan Parquet (`606.2 MB`) + `HashAggregate (3)` | 30 | 0 / `529.2 MB` | 7.64s | 31.76s | **4.16x** |
+| Stage 2 | Đọc `Exchange (4)` + `HashAggregate (5)/(6)` (AQE) | 9 | `529.2 MB` / `182.5 MB` | 13.64s | 21.92s | **1.61x** |
+| Stage 5 | Đọc `Exchange (7)` + `HashAggregate (8)` (AQE) | 5 | `182.5 MB` / 0 | 17.69s | 18.12s | **1.02x** |
+
+Chi phí lớn nhất thực tế nằm ở **Stage 0** (`299.6s` tổng executor time, `max/P50 = 4.16x` do kích thước các file Parquet giữa các ngày không đều từ 46 MB đến 210 MB) và lượng dữ liệu shuffle `529.2 MB` qua `Exchange (4)`, trong khi `Stage 5` (`Exchange (7)`) phân bổ tải gần như đều tuyệt đối (`44.7–45.6 MB/task`, `max/P50 = 1.02x`).

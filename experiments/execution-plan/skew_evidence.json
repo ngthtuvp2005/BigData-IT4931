@@ -1,64 +1,230 @@
 {
   "experiment": "execution-plan",
   "total_events": 75367614,
-  "total_repos": 6112831,
+  "total_repos": 6034522,
+  "total_repo_name_pairs": 6112831,
+  "renamed_repo_extra_pairs": 78309,
   "repo_event_quantiles": {
     "p50": 3.0,
-    "p90": 15.0,
-    "p99": 109.0,
+    "p90": 16.0,
+    "p99": 110.0,
     "p999": 479024.0
   },
   "top_10_hottest_repos": [
     {
       "repo_id": 818567109,
-      "repo_name": "frdpzk2/ppub",
-      "events": 479024
+      "events": 479024,
+      "repo_name": "frdpzk2/ppub"
     },
     {
       "repo_id": 895347228,
-      "repo_name": "CelestiaNFT/Welcome-NFT",
-      "events": 367600
+      "events": 367600,
+      "repo_name": "CelestiaNFT/Welcome-NFT"
     },
     {
       "repo_id": 800371228,
-      "repo_name": "iniadittt/iniadittt",
-      "events": 244558
+      "events": 244558,
+      "repo_name": "iniadittt/iniadittt"
     },
     {
       "repo_id": 840148192,
-      "repo_name": "nectariferous/TestFlight",
-      "events": 233374
+      "events": 233374,
+      "repo_name": "nectariferous/TestFlight"
     },
     {
       "repo_id": 910454393,
-      "repo_name": "frdpzk3/ppub",
-      "events": 213908
+      "events": 213908,
+      "repo_name": "frdpzk3/ppub"
     },
     {
       "repo_id": 914684264,
-      "repo_name": "gouldstefan/potential-couscous",
-      "events": 178015
+      "events": 178015,
+      "repo_name": "gouldstefan/potential-couscous"
     },
     {
       "repo_id": 914691768,
-      "repo_name": "haydenta1999/stunning-octo-happiness",
-      "events": 168090
+      "events": 168090,
+      "repo_name": "haydenta1999/stunning-octo-happiness"
     },
     {
       "repo_id": 902163132,
-      "repo_name": "hotspotlab/hourly",
-      "events": 163336
+      "events": 163336,
+      "repo_name": "hotspotlab/hourly"
     },
     {
       "repo_id": 914687820,
-      "repo_name": "gouldstefan/verbose-happiness",
-      "events": 162117
+      "events": 162117,
+      "repo_name": "gouldstefan/verbose-happiness"
     },
     {
       "repo_id": 914692703,
-      "repo_name": "haydenta1999/miniature-sniffle",
-      "events": 159172
+      "events": 159172,
+      "repo_name": "haydenta1999/miniature-sniffle"
     }
   ],
-  "plan_file": "/tmp/exp_out/physical_plan.txt"
+  "plan_file": "/tmp/exp_out/physical_plan.txt",
+  "stage_task_metrics": [
+    {
+      "stageId": 0,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:436",
+      "status": "COMPLETE",
+      "numTasks": 30,
+      "numCompleteTasks": 30,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 299648,
+      "inputBytes": 606172639,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 529237310,
+      "taskDurationMs": {
+        "min": 1783,
+        "p25": 5215,
+        "p50": 7638,
+        "p75": 10786,
+        "p95": 31559,
+        "max": 31760,
+        "max_to_p50_ratio": 4.16
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 1,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:436",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 2,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:436",
+      "status": "COMPLETE",
+      "numTasks": 9,
+      "numCompleteTasks": 9,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 141911,
+      "inputBytes": 0,
+      "shuffleReadBytes": 529237310,
+      "shuffleWriteBytes": 182488148,
+      "taskDurationMs": {
+        "min": 3335,
+        "p25": 13315,
+        "p50": 13637,
+        "p75": 21723,
+        "p95": 21920,
+        "max": 21920,
+        "max_to_p50_ratio": 1.61
+      },
+      "taskShuffleReadBytes": {
+        "p50": 63497421,
+        "p95": 63627244,
+        "max": 63627244
+      }
+    },
+    {
+      "stageId": 3,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:436",
+      "status": "SKIPPED",
+      "numTasks": 30,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 4,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:436",
+      "status": "SKIPPED",
+      "numTasks": 9,
+      "numCompleteTasks": 0,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 0,
+      "inputBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "max_to_p50_ratio": 0.0
+      },
+      "taskShuffleReadBytes": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    {
+      "stageId": 5,
+      "attemptId": 0,
+      "name": "collect at /tmp/run_spark_experiments.py:436",
+      "status": "COMPLETE",
+      "numTasks": 5,
+      "numCompleteTasks": 5,
+      "numFailedTasks": 0,
+      "executorRunTimeMs": 68620,
+      "inputBytes": 0,
+      "shuffleReadBytes": 182488148,
+      "shuffleWriteBytes": 0,
+      "taskDurationMs": {
+        "min": 286,
+        "p25": 17679,
+        "p50": 17687,
+        "p75": 18066,
+        "p95": 18120,
+        "max": 18120,
+        "max_to_p50_ratio": 1.02
+      },
+      "taskShuffleReadBytes": {
+        "p50": 44702089,
+        "p95": 45618767,
+        "max": 45618767
+      }
+    }
+  ]
 }

@@ -1,19 +1,69 @@
 {
-  "experiment": "fault-tolerance",
-  "workers": 4,
-  "timing": {
-    "runs": 1,
-    "times_sec": [
-      152.492
-    ],
-    "p50_sec": 152.492,
-    "min_sec": 152.492,
-    "max_sec": 152.492,
-    "worker_seconds": 609.968
-  },
-  "checksum": {
-    "groups": 10220236,
-    "total_events": 75367614,
-    "sum_uniq_actors": 14451564
-  }
+    "experiment":  "fault-tolerance",
+    "workers":  4,
+    "methodology":  "Each run executes 1 warm-up run followed by 1 warm run with 1 worker pod force-deleted during active shuffle stage (verified via Spark UI REST API)",
+    "baseline_4w_warm_p50_sec":  53.185,
+    "timing":  {
+                   "runs":  3,
+                   "times_sec":  [
+                                     88.65,
+                                     75.558,
+                                     82.011
+                                 ],
+                   "p50_sec":  82.011,
+                   "min_sec":  75.558,
+                   "max_sec":  88.65,
+                   "overhead_vs_4w_warm_pct":  54.2,
+                   "worker_seconds":  328.044
+               },
+    "checksum":  {
+                     "groups":  10220236,
+                     "total_events":  75367614,
+                     "sum_uniq_actors":  14451564
+                 },
+    "all_checksums_match":  true,
+    "run_details":  [
+                        {
+                            "run":  1,
+                            "trigger":  "TRIGGER stageId=9 shuffleReadBytes=0 activeTasks=1",
+                            "kill_utc":  "2026-12-12 15:47:21 UTC",
+                            "victim_pod":  "spark-worker-95dfb5c56-47g9v",
+                            "pod_recovery_sec":  2.46,
+                            "warmup_sec":  102.753,
+                            "fault_run_sec":  88.65,
+                            "checksum":  {
+                                             "groups":  10220236,
+                                             "total_events":  75367614,
+                                             "sum_uniq_actors":  14451564
+                                         }
+                        },
+                        {
+                            "run":  2,
+                            "trigger":  "TRIGGER stageId=9 shuffleReadBytes=0 activeTasks=1",
+                            "kill_utc":  "2026-12-12 15:51:29 UTC",
+                            "victim_pod":  "spark-worker-95dfb5c56-jlnc6",
+                            "pod_recovery_sec":  1.92,
+                            "warmup_sec":  103.83,
+                            "fault_run_sec":  75.558,
+                            "checksum":  {
+                                             "groups":  10220236,
+                                             "total_events":  75367614,
+                                             "sum_uniq_actors":  14451564
+                                         }
+                        },
+                        {
+                            "run":  3,
+                            "trigger":  "TRIGGER stageId=10 shuffleReadBytes=0 activeTasks=1",
+                            "kill_utc":  "2026-12-12 15:55:30 UTC",
+                            "victim_pod":  "spark-worker-95dfb5c56-fsv4t",
+                            "pod_recovery_sec":  2.65,
+                            "warmup_sec":  101.333,
+                            "fault_run_sec":  82.011,
+                            "checksum":  {
+                                             "groups":  10220236,
+                                             "total_events":  75367614,
+                                             "sum_uniq_actors":  14451564
+                                         }
+                        }
+                    ]
 }
