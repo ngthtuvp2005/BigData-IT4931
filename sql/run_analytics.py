@@ -53,6 +53,7 @@ def main() -> None:
     p.add_argument("--trino-url", default="http://localhost:8082")
     p.add_argument("--sql-dir", default="sql")
     p.add_argument("--out-dir", default="sql/results")
+    p.add_argument("--force", action="store_true", help="Re-run queries even if output CSV already exists")
     args = p.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -63,8 +64,8 @@ def main() -> None:
         stmts = split_statements(open(path, encoding="utf-8").read())
         for idx, stmt in enumerate(stmts, 1):
             out_csv = os.path.join(args.out_dir, f"{base}_q{idx}.csv")
-            if os.path.exists(out_csv) and os.path.getsize(out_csv) > 0:
-                print(f"[trino] Skipping {base} (query {idx}/{len(stmts)}) - already exists", flush=True)
+            if not args.force and os.path.exists(out_csv) and os.path.getsize(out_csv) > 0:
+                print(f"[trino] Skipping {base} (query {idx}/{len(stmts)}) - already exists (use --force to re-run)", flush=True)
                 continue
             print(f"[trino] Running {base} (query {idx}/{len(stmts)})...", flush=True)
             try:

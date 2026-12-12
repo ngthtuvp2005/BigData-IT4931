@@ -1,6 +1,7 @@
--- Community Momentum & Health Index (CMHI)
--- CMHI = LN(1 + unique_contributors) * (1 - top1_share) * (1 + 2 * collab_ratio)
--- collab_ratio counts PR, Issue, IssueComment, and PRReview events (excluding ForkEvent).
+-- Community Health Index (CHI)
+-- CHI = LN(1 + active_contributors) * (1 - top1_share) * (1 + 2 * collab_ratio)
+-- Excludes WatchEvent and ForkEvent upfront so active_contributors and total_events
+-- reflect code/engineering participation rather than passive stars or bot-forks.
 
 WITH actor_counts AS (
     SELECT
@@ -15,13 +16,14 @@ WITH actor_counts AS (
             'PullRequestReviewEvent', 'PullRequestReviewCommentEvent'
         )) AS actor_collab_events
     FROM iceberg.gharchive.events_core
+    WHERE event_type NOT IN ('WatchEvent', 'ForkEvent')
     GROUP BY repo_id, actor_id
 ),
 repo_agg AS (
     SELECT
         repo_id,
         MAX(repo_name) AS repo_name,
-        COUNT(*) AS unique_contributors,
+        COUNT(*) AS active_contributors,
         SUM(actor_events) AS total_events,
         SUM(actor_push_events) AS push_events,
         SUM(actor_pr_events) AS pr_events,
@@ -37,18 +39,18 @@ repo_agg AS (
 SELECT
     repo_id,
     repo_name,
-    unique_contributors,
+    active_contributors,
     total_events,
     push_events,
     pr_events,
     ROUND(1.0 - CAST(top1_actor_events AS DOUBLE) / total_events, 4) AS decentralization_score,
     ROUND(CAST(collab_events AS DOUBLE) / total_events, 4) AS collab_ratio,
     ROUND(
-        LN(1.0 + unique_contributors)
+        LN(1.0 + active_contributors)
         * (1.0 - CAST(top1_actor_events AS DOUBLE) / total_events)
         * (1.0 + 2.0 * CAST(collab_events AS DOUBLE) / total_events),
         4
-    ) AS cmhi_score
+    ) AS chi_score
 FROM repo_agg
-ORDER BY cmhi_score DESC
+ORDER BY chi_score DESC
 LIMIT 30;
