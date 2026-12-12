@@ -1,0 +1,35 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: bigdata
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # MinIO API & Web Console
+      - containerPort: 30900
+        hostPort: 9000
+        protocol: TCP
+      - containerPort: 30901
+        hostPort: 9001
+        protocol: TCP
+      # Iceberg REST Catalog
+      - containerPort: 30818
+        hostPort: 8181
+        protocol: TCP
+      # Spark Master Web UI
+      - containerPort: 30880
+        hostPort: 8080
+        protocol: TCP
+      # Trino Coordinator
+      - containerPort: 30882
+        hostPort: 8082
+        protocol: TCP
+      # Apache Superset
+      - containerPort: 30888
+        hostPort: 8088
+        protocol: TCP
+  - role: worker
+    labels:
+      storage: local
+    extraMounts:
+      - hostPath: D:/Nguyen_Thanh_Tu/BigData-IT4931-Data/minio
+        containerPath: /mnt/minio

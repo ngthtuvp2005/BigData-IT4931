@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iceberg-rest
+  namespace: bigdata
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: iceberg-rest
+  template:
+    metadata:
+      labels:
+        app: iceberg-rest
+    spec:
+      nodeSelector:
+        storage: local
+      securityContext:
+        runAsUser: 0
+      containers:
+        - name: iceberg-rest
+          image: tabulario/iceberg-rest:1.6.0
+          env:
+            - name: AWS_REGION
+              value: "us-east-1"
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: minio-credentials
+                  key: MINIO_ROOT_USER
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: minio-credentials
+                  key: MINIO_ROOT_PASSWORD
+            - name: CATALOG_CATALOG__IMPL
+              value: "org.apache.iceberg.jdbc.JdbcCatalog"
+            - name: CATALOG_URI
+              value: "jdbc:sqlite:file:/catalog-db/iceberg.db"
+            - name: CATALOG_JDBC_USER
+              value: "admin"
+            - name: CATALOG_JDBC_PASSWORD
+              value: "password"
+            - name: CATALOG_WAREHOUSE
+              value: "s3://gharchive-warehouse/iceberg"
+            - name: CATALOG_IO__IMPL
+              value: "org.apache.iceberg.aws.s3.S3FileIO"
+            - name: CATALOG_S3_ENDPOINT
+              value: "http://minio.bigdata.svc.cluster.local:9000"
+            - name: CATALOG_S3_PATH__STYLE__ACCESS
+              value: "true"
+          ports:
+            - containerPort: 8181
+              name: rest
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          volumeMounts:
+            - name: catalog-db
+              mountPath: /catalog-db
+      volumes:
+        - name: catalog-db
+          hostPath:
+            path: /mnt/minio/.iceberg-catalog
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: iceberg-rest
+  namespace: bigdata
+spec:
+  type: NodePort
+  selector:
+    app: iceberg-rest
+  ports:
+    - name: rest
+      port: 8181
+      targetPort: 8181
+      nodePort: 30818
