@@ -22,3 +22,13 @@
 | Thiếu trường bắt buộc (`id`, `type`, `created_at`) | 0 bản ghi thiếu | Lọc `IS NOT NULL` và kiểm tra chuyển đổi `TIMESTAMP` hợp lệ. |
 | Trường `org` bị `NULL` | 84.27% (đo trên mẫu 1 giờ `2025-01-01-12.json.gz`) | Do repo cá nhân không thuộc tổ chức; giữ nguyên `NULL`. |
 | Skew do bot/tự động hóa | Repo nhiều nhất (`frdpzk2/ppub`) có 479,024 sự kiện, gấp 159,675 lần trung vị (3 sự kiện) | Giữ nguyên ở tầng dữ liệu để phản ánh đúng dữ liệu gốc; lọc `WatchEvent`/`ForkEvent` ở tầng truy vấn khi tính chỉ số cộng đồng CHI. |
+
+## 3. Ghi nhận bất thường lưu lượng ngày `2025-01-11`
+
+Trong 15 ngày dữ liệu, Thứ Bảy `2025-01-11` đạt đỉnh **5,762,897 sự kiện** dù là ngày cuối tuần, cao hơn rõ rệt so với Thứ Bảy tuần trước `2025-01-04` (**4,193,971 sự kiện**) trong khi số repo hoạt động vẫn ở mức cuối tuần (~735 nghìn so với 917–950 nghìn ngày thường). Kết quả truy vấn đối chiếu hai ngày trên bảng `events_core` cho thấy:
+
+- **Tăng cục bộ ở `PushEvent`:** `PushEvent` tăng **+1,608,714** sự kiện (từ 2.94 triệu ngày `04/01` lên 4.54 triệu ngày `11/01`), trong khi 14 loại sự kiện còn lại gần như giữ nguyên.
+- **Nguồn phát sinh:** Riêng tài khoản `github-actions[bot]` tạo **2,622,145** `PushEvent` (chiếm **57.7%** tổng `PushEvent` ngày `11/01`).
+- **Cụm repo gây đột biến:** Top 10 repo có nhiều sự kiện nhất ngày `11/01` đều thuộc nhóm repo tự sinh tên (`gouldstefan/*`, `haydenta1999/*`, `asatyrdia/*`, mỗi repo khoảng 68k–82k lượt Push), chạy bùng phát từ **04:00 đến 21:00 UTC** rồi dừng đột ngột lúc **22:00 UTC**.
+- **Kết luận xử lý:** Hiện tượng ngày `11/01` là một đợt bùng phát bot/CI cục bộ chứ không phải quy luật tăng hoạt động cuối tuần; dữ liệu vẫn được giữ nguyên ở tầng Silver để bảo toàn tính trung thực của GH Archive và được ghi chú riêng khi diễn giải xu hướng ngày.
+
