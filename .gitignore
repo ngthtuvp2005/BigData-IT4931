@@ -1,16 +1,18 @@
-# Dữ liệu tải về và dữ liệu lớn (GH Archive, Parquet, Iceberg)
+# Raw data and build outputs
 data/
 *.json.gz
 *.parquet
 spark-warehouse/
 metastore_db/
 
-# Log: bỏ qua, trừ log thí nghiệm (là sản phẩm nộp)
+# Logs (keep experiment logs)
 *.log
 !experiments/**/*.log
 
-# Bí mật và cấu hình máy cá nhân
+# Local secrets and kubeconfig
 .env
+.env.*
+!.env.example
 kubeconfig*
 *.kubeconfig
 
