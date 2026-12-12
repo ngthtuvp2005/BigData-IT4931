@@ -1,0 +1,19 @@
+{
+  "experiment": "fault-tolerance",
+  "workers": 4,
+  "timing": {
+    "runs": 1,
+    "times_sec": [
+      152.492
+    ],
+    "p50_sec": 152.492,
+    "min_sec": 152.492,
+    "max_sec": 152.492,
+    "worker_seconds": 609.968
+  },
+  "checksum": {
+    "groups": 10220236,
+    "total_events": 75367614,
+    "sum_uniq_actors": 14451564
+  }
+}

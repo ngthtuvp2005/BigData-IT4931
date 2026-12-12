@@ -1,0 +1,70 @@
+== Physical Plan ==
+AdaptiveSparkPlan (11)
++- Sort (10)
+   +- Exchange (9)
+      +- HashAggregate (8)
+         +- Exchange (7)
+            +- HashAggregate (6)
+               +- HashAggregate (5)
+                  +- Exchange (4)
+                     +- HashAggregate (3)
+                        +- Project (2)
+                           +- BatchScan iceberg.gharchive.events_core (1)
+
+
+(1) BatchScan iceberg.gharchive.events_core
+Output [3]: [event_type#1, actor_id#5L, repo_id#7L]
+iceberg.gharchive.events_core (branch=null) [filters=, groupedBy=]
+
+(2) Project
+Output [3]: [event_type#1, actor_id#5L, repo_id#7L]
+Input [3]: [event_type#1, actor_id#5L, repo_id#7L]
+
+(3) HashAggregate
+Input [3]: [event_type#1, actor_id#5L, repo_id#7L]
+Keys [3]: [repo_id#7L, event_type#1, actor_id#5L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count(1)#36L]
+Results [4]: [repo_id#7L, event_type#1, actor_id#5L, count#53L]
+
+(4) Exchange
+Input [4]: [repo_id#7L, event_type#1, actor_id#5L, count#53L]
+Arguments: hashpartitioning(repo_id#7L, event_type#1, actor_id#5L, 200), ENSURE_REQUIREMENTS, [plan_id=23]
+
+(5) HashAggregate
+Input [4]: [repo_id#7L, event_type#1, actor_id#5L, count#53L]
+Keys [3]: [repo_id#7L, event_type#1, actor_id#5L]
+Functions [1]: [merge_count(1)]
+Aggregate Attributes [1]: [count(1)#36L]
+Results [4]: [repo_id#7L, event_type#1, actor_id#5L, count#53L]
+
+(6) HashAggregate
+Input [4]: [repo_id#7L, event_type#1, actor_id#5L, count#53L]
+Keys [2]: [repo_id#7L, event_type#1]
+Functions [2]: [merge_count(1), partial_count(distinct actor_id#5L)]
+Aggregate Attributes [2]: [count(1)#36L, count(actor_id#5L)#39L]
+Results [4]: [repo_id#7L, event_type#1, count#53L, count#56L]
+
+(7) Exchange
+Input [4]: [repo_id#7L, event_type#1, count#53L, count#56L]
+Arguments: hashpartitioning(repo_id#7L, event_type#1, 200), ENSURE_REQUIREMENTS, [plan_id=27]
+
+(8) HashAggregate
+Input [4]: [repo_id#7L, event_type#1, count#53L, count#56L]
+Keys [2]: [repo_id#7L, event_type#1]
+Functions [2]: [count(1), count(distinct actor_id#5L)]
+Aggregate Attributes [2]: [count(1)#36L, count(actor_id#5L)#39L]
+Results [4]: [repo_id#7L, event_type#1, count(1)#36L AS events#37L, count(actor_id#5L)#39L AS unique_actors#38L]
+
+(9) Exchange
+Input [4]: [repo_id#7L, event_type#1, events#37L, unique_actors#38L]
+Arguments: rangepartitioning(events#37L DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=30]
+
+(10) Sort
+Input [4]: [repo_id#7L, event_type#1, events#37L, unique_actors#38L]
+Arguments: [events#37L DESC NULLS LAST], true, 0
+
+(11) AdaptiveSparkPlan
+Output [4]: [repo_id#7L, event_type#1, events#37L, unique_actors#38L]
+Arguments: isFinalPlan=false
+

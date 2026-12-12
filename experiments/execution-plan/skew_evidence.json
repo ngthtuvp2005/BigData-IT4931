@@ -1,0 +1,64 @@
+{
+  "experiment": "execution-plan",
+  "total_events": 75367614,
+  "total_repos": 6112831,
+  "repo_event_quantiles": {
+    "p50": 3.0,
+    "p90": 15.0,
+    "p99": 109.0,
+    "p999": 479024.0
+  },
+  "top_10_hottest_repos": [
+    {
+      "repo_id": 818567109,
+      "repo_name": "frdpzk2/ppub",
+      "events": 479024
+    },
+    {
+      "repo_id": 895347228,
+      "repo_name": "CelestiaNFT/Welcome-NFT",
+      "events": 367600
+    },
+    {
+      "repo_id": 800371228,
+      "repo_name": "iniadittt/iniadittt",
+      "events": 244558
+    },
+    {
+      "repo_id": 840148192,
+      "repo_name": "nectariferous/TestFlight",
+      "events": 233374
+    },
+    {
+      "repo_id": 910454393,
+      "repo_name": "frdpzk3/ppub",
+      "events": 213908
+    },
+    {
+      "repo_id": 914684264,
+      "repo_name": "gouldstefan/potential-couscous",
+      "events": 178015
+    },
+    {
+      "repo_id": 914691768,
+      "repo_name": "haydenta1999/stunning-octo-happiness",
+      "events": 168090
+    },
+    {
+      "repo_id": 902163132,
+      "repo_name": "hotspotlab/hourly",
+      "events": 163336
+    },
+    {
+      "repo_id": 914687820,
+      "repo_name": "gouldstefan/verbose-happiness",
+      "events": 162117
+    },
+    {
+      "repo_id": 914692703,
+      "repo_name": "haydenta1999/miniature-sniffle",
+      "events": 159172
+    }
+  ],
+  "plan_file": "/tmp/exp_out/physical_plan.txt"
+}

@@ -1,0 +1,239 @@
+=== 1. Experiment: json-vs-parquet (2025-01-01..2025-01-02) ===
+26/12/08 04:01:37 INFO SparkContext: Running Spark version 3.5.4
+26/12/08 04:01:37 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/08 04:01:37 INFO SparkContext: Java version 11.0.25
+26/12/08 04:01:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 04:01:38 INFO ResourceUtils: ==============================================================
+26/12/08 04:01:38 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/08 04:01:38 INFO ResourceUtils: ==============================================================
+26/12/08 04:01:38 INFO SparkContext: Submitted application: Exp-json-vs-parquet-w2
+26/12/08 04:01:38 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 4, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/08 04:01:38 INFO ResourceProfile: Limiting resource is cpus at 4 tasks per executor
+26/12/08 04:01:38 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/08 04:01:39 INFO SecurityManager: Changing view acls to: spark
+26/12/08 04:01:39 INFO SecurityManager: Changing modify acls to: spark
+26/12/08 04:01:39 INFO SecurityManager: Changing view acls groups to: 
+26/12/08 04:01:39 INFO SecurityManager: Changing modify acls groups to: 
+26/12/08 04:01:39 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/08 04:01:40 INFO Utils: Successfully started service 'sparkDriver' on port 33853.
+26/12/08 04:01:40 INFO SparkEnv: Registering MapOutputTracker
+26/12/08 04:01:40 INFO SparkEnv: Registering BlockManagerMaster
+26/12/08 04:01:41 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/08 04:01:41 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/08 04:01:41 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/08 04:01:41 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-fc9a7258-112d-48ae-a9ca-1867c2473ad5
+26/12/08 04:01:41 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
+26/12/08 04:01:41 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/08 04:01:41 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/08 04:01:42 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/08 04:01:42 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master.bigdata.svc.cluster.local:7077...
+26/12/08 04:01:43 INFO TransportClientFactory: Successfully created connection to spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 90 ms (0 ms spent in bootstraps)
+26/12/08 04:01:43 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261208040143-0005
+26/12/08 04:01:43 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261208040143-0005/0 on worker-20261208032453-10.244.1.22-42317 (10.244.1.22:42317) with 4 core(s)
+26/12/08 04:01:43 INFO StandaloneSchedulerBackend: Granted executor ID app-20261208040143-0005/0 on hostPort 10.244.1.22:42317 with 4 core(s), 1500.0 MiB RAM
+26/12/08 04:01:43 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261208040143-0005/1 on worker-20261208031851-10.244.1.21-36379 (10.244.1.21:36379) with 4 core(s)
+26/12/08 04:01:43 INFO StandaloneSchedulerBackend: Granted executor ID app-20261208040143-0005/1 on hostPort 10.244.1.21:36379 with 4 core(s), 1500.0 MiB RAM
+26/12/08 04:01:43 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 32971.
+26/12/08 04:01:43 INFO NettyBlockTransferService: Server created on 10.244.1.23:32971
+26/12/08 04:01:43 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/08 04:01:43 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261208040143-0005/0 is now RUNNING
+26/12/08 04:01:43 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261208040143-0005/1 is now RUNNING
+26/12/08 04:01:43 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.23, 32971, None)
+26/12/08 04:01:43 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.23:32971 with 240.0 MiB RAM, BlockManagerId(driver, 10.244.1.23, 32971, None)
+26/12/08 04:01:43 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.23, 32971, None)
+26/12/08 04:01:43 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.23, 32971, None)
+26/12/08 04:01:45 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+[exp] Q1: Event count by type — Raw JSON
+26/12/08 04:01:51 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+    run 1/3: 94.252s
+    run 2/3: 55.347s
+    run 3/3: 49.644s
+[exp] Q1: Event count by type — Iceberg/Parquet
+    run 1/3: 18.656s
+    run 2/3: 4.446s
+    run 3/3: 4.25s
+[exp] Q2: Distinct actors & repos — Raw JSON
+    run 1/3: 66.094s
+    run 2/3: 61.113s
+    run 3/3: 64.441s
+[exp] Q2: Distinct actors & repos — Iceberg/Parquet
+    run 1/3: 12.853s
+    run 2/3: 9.693s
+    run 3/3: 10.511s
+[exp] Wrote /tmp/exp_out/json_vs_parquet.json
+=== 2. Experiment: partitioning (overlapping days) ===
+26/12/08 04:09:32 INFO SparkContext: Running Spark version 3.5.4
+26/12/08 04:09:32 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/08 04:09:32 INFO SparkContext: Java version 11.0.25
+26/12/08 04:09:33 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 04:09:33 INFO ResourceUtils: ==============================================================
+26/12/08 04:09:33 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/08 04:09:33 INFO ResourceUtils: ==============================================================
+26/12/08 04:09:33 INFO SparkContext: Submitted application: Exp-partitioning-w2
+26/12/08 04:09:33 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 4, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/08 04:09:34 INFO ResourceProfile: Limiting resource is cpus at 4 tasks per executor
+26/12/08 04:09:34 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/08 04:09:34 INFO SecurityManager: Changing view acls to: spark
+26/12/08 04:09:34 INFO SecurityManager: Changing modify acls to: spark
+26/12/08 04:09:34 INFO SecurityManager: Changing view acls groups to: 
+26/12/08 04:09:34 INFO SecurityManager: Changing modify acls groups to: 
+26/12/08 04:09:34 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/08 04:09:35 INFO Utils: Successfully started service 'sparkDriver' on port 33839.
+26/12/08 04:09:35 INFO SparkEnv: Registering MapOutputTracker
+26/12/08 04:09:36 INFO SparkEnv: Registering BlockManagerMaster
+26/12/08 04:09:36 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/08 04:09:36 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/08 04:09:36 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/08 04:09:36 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-4feb11df-7997-4957-a899-078d8bdad744
+26/12/08 04:09:36 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
+26/12/08 04:09:36 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/08 04:09:37 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/08 04:09:37 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/08 04:09:38 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master.bigdata.svc.cluster.local:7077...
+26/12/08 04:09:38 INFO TransportClientFactory: Successfully created connection to spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 133 ms (0 ms spent in bootstraps)
+26/12/08 04:09:38 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261208040938-0006
+26/12/08 04:09:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261208040938-0006/0 on worker-20261208032453-10.244.1.22-42317 (10.244.1.22:42317) with 4 core(s)
+26/12/08 04:09:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20261208040938-0006/0 on hostPort 10.244.1.22:42317 with 4 core(s), 1500.0 MiB RAM
+26/12/08 04:09:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261208040938-0006/1 on worker-20261208031851-10.244.1.21-36379 (10.244.1.21:36379) with 4 core(s)
+26/12/08 04:09:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20261208040938-0006/1 on hostPort 10.244.1.21:36379 with 4 core(s), 1500.0 MiB RAM
+26/12/08 04:09:38 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34173.
+26/12/08 04:09:38 INFO NettyBlockTransferService: Server created on 10.244.1.23:34173
+26/12/08 04:09:38 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/08 04:09:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261208040938-0006/0 is now RUNNING
+26/12/08 04:09:38 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.23, 34173, None)
+26/12/08 04:09:38 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.23:34173 with 240.0 MiB RAM, BlockManagerId(driver, 10.244.1.23, 34173, None)
+26/12/08 04:09:38 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.23, 34173, None)
+26/12/08 04:09:38 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.23, 34173, None)
+26/12/08 04:09:39 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261208040938-0006/1 is now RUNNING
+26/12/08 04:09:40 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+[exp] Partitioning common date range: 2025-01-01..2025-01-06 (6 days)
+[exp] Selective query (PullRequestEvent) — Layout A (event_date)
+    run 1/3: 16.402s
+    run 2/3: 10.302s
+    run 3/3: 9.647s
+[exp] Selective query (PullRequestEvent) — Layout B (event_date, event_type)
+    run 1/3: 5.901s
+    run 2/3: 5.599s
+    run 3/3: 5.107s
+[exp] Full scan query (daily active actors) — Layout A (event_date)
+    run 1/3: 14.843s
+    run 2/3: 9.819s
+    run 3/3: 9.388s
+[exp] Full scan query (daily active actors) — Layout B (event_date, event_type)
+    run 1/3: 11.854s
+    run 2/3: 11.079s
+    run 3/3: 10.971s
+[exp] Wrote /tmp/exp_out/partitioning.json
+=== 3. Experiment: data-scale (3 -> 9 -> 15 days) ===
+26/12/08 04:13:01 INFO SparkContext: Running Spark version 3.5.4
+26/12/08 04:13:01 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/08 04:13:01 INFO SparkContext: Java version 11.0.25
+26/12/08 04:13:01 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 04:13:02 INFO ResourceUtils: ==============================================================
+26/12/08 04:13:02 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/08 04:13:02 INFO ResourceUtils: ==============================================================
+26/12/08 04:13:02 INFO SparkContext: Submitted application: Exp-data-scale-w2
+26/12/08 04:13:02 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 4, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/08 04:13:02 INFO ResourceProfile: Limiting resource is cpus at 4 tasks per executor
+26/12/08 04:13:02 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/08 04:13:02 INFO SecurityManager: Changing view acls to: spark
+26/12/08 04:13:02 INFO SecurityManager: Changing modify acls to: spark
+26/12/08 04:13:02 INFO SecurityManager: Changing view acls groups to: 
+26/12/08 04:13:02 INFO SecurityManager: Changing modify acls groups to: 
+26/12/08 04:13:02 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/08 04:13:04 INFO Utils: Successfully started service 'sparkDriver' on port 41179.
+26/12/08 04:13:04 INFO SparkEnv: Registering MapOutputTracker
+26/12/08 04:13:04 INFO SparkEnv: Registering BlockManagerMaster
+26/12/08 04:13:04 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/08 04:13:04 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/08 04:13:04 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/08 04:13:04 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ec091d34-0328-45cb-a91c-e47b6986fe4c
+26/12/08 04:13:04 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
+26/12/08 04:13:04 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/08 04:13:05 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/08 04:13:05 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/08 04:13:06 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master.bigdata.svc.cluster.local:7077...
+26/12/08 04:13:07 INFO TransportClientFactory: Successfully created connection to spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 85 ms (0 ms spent in bootstraps)
+26/12/08 04:13:07 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261208041307-0007
+26/12/08 04:13:07 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261208041307-0007/0 on worker-20261208032453-10.244.1.22-42317 (10.244.1.22:42317) with 4 core(s)
+26/12/08 04:13:07 INFO StandaloneSchedulerBackend: Granted executor ID app-20261208041307-0007/0 on hostPort 10.244.1.22:42317 with 4 core(s), 1500.0 MiB RAM
+26/12/08 04:13:07 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261208041307-0007/1 on worker-20261208031851-10.244.1.21-36379 (10.244.1.21:36379) with 4 core(s)
+26/12/08 04:13:07 INFO StandaloneSchedulerBackend: Granted executor ID app-20261208041307-0007/1 on hostPort 10.244.1.21:36379 with 4 core(s), 1500.0 MiB RAM
+26/12/08 04:13:07 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 35803.
+26/12/08 04:13:07 INFO NettyBlockTransferService: Server created on 10.244.1.23:35803
+26/12/08 04:13:07 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/08 04:13:07 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.23, 35803, None)
+26/12/08 04:13:07 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.23:35803 with 240.0 MiB RAM, BlockManagerId(driver, 10.244.1.23, 35803, None)
+26/12/08 04:13:07 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261208041307-0007/0 is now RUNNING
+26/12/08 04:13:07 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.23, 35803, None)
+26/12/08 04:13:07 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261208041307-0007/1 is now RUNNING
+26/12/08 04:13:07 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.23, 35803, None)
+26/12/08 04:13:09 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+[exp] Data scale slice: 3 days (<= 2025-01-03, 13,327,678 events)
+    run 1/3: 15.907s
+    run 2/3: 12.892s
+    run 3/3: 10.006s
+[exp] Data scale slice: 9 days (<= 2025-01-09, 42,928,508 events)
+    run 1/3: 16.902s
+    run 2/3: 15.704s
+    run 3/3: 14.657s
+[exp] Data scale slice: 15 days (<= 2025-01-15, 75,367,614 events)
+    run 1/3: 24.613s
+    run 2/3: 21.472s
+    run 3/3: 22.33s
+[exp] Wrote /tmp/exp_out/data_scale.json
+=== 4. Experiment: execution-plan & skew ===
+26/12/08 04:17:01 INFO SparkContext: Running Spark version 3.5.4
+26/12/08 04:17:01 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/08 04:17:01 INFO SparkContext: Java version 11.0.25
+26/12/08 04:17:01 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 04:17:02 INFO ResourceUtils: ==============================================================
+26/12/08 04:17:02 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/08 04:17:02 INFO ResourceUtils: ==============================================================
+26/12/08 04:17:02 INFO SparkContext: Submitted application: Exp-execution-plan-w2
+26/12/08 04:17:02 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 4, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/08 04:17:02 INFO ResourceProfile: Limiting resource is cpus at 4 tasks per executor
+26/12/08 04:17:02 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/08 04:17:03 INFO SecurityManager: Changing view acls to: spark
+26/12/08 04:17:03 INFO SecurityManager: Changing modify acls to: spark
+26/12/08 04:17:03 INFO SecurityManager: Changing view acls groups to: 
+26/12/08 04:17:03 INFO SecurityManager: Changing modify acls groups to: 
+26/12/08 04:17:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/08 04:17:04 INFO Utils: Successfully started service 'sparkDriver' on port 43245.
+26/12/08 04:17:05 INFO SparkEnv: Registering MapOutputTracker
+26/12/08 04:17:05 INFO SparkEnv: Registering BlockManagerMaster
+26/12/08 04:17:05 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/08 04:17:05 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/08 04:17:05 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/08 04:17:05 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-4826aea5-ea22-4ff2-b817-9efa3d627630
+26/12/08 04:17:05 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
+26/12/08 04:17:05 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/08 04:17:06 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/08 04:17:07 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/08 04:17:07 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master.bigdata.svc.cluster.local:7077...
+26/12/08 04:17:08 INFO TransportClientFactory: Successfully created connection to spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 127 ms (0 ms spent in bootstraps)
+26/12/08 04:17:08 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261208041708-0008
+26/12/08 04:17:08 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261208041708-0008/0 on worker-20261208032453-10.244.1.22-42317 (10.244.1.22:42317) with 4 core(s)
+26/12/08 04:17:08 INFO StandaloneSchedulerBackend: Granted executor ID app-20261208041708-0008/0 on hostPort 10.244.1.22:42317 with 4 core(s), 1500.0 MiB RAM
+26/12/08 04:17:08 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261208041708-0008/1 on worker-20261208031851-10.244.1.21-36379 (10.244.1.21:36379) with 4 core(s)
+26/12/08 04:17:08 INFO StandaloneSchedulerBackend: Granted executor ID app-20261208041708-0008/1 on hostPort 10.244.1.21:36379 with 4 core(s), 1500.0 MiB RAM
+26/12/08 04:17:08 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45289.
+26/12/08 04:17:08 INFO NettyBlockTransferService: Server created on 10.244.1.23:45289
+26/12/08 04:17:08 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/08 04:17:09 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.23, 45289, None)
+26/12/08 04:17:09 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261208041708-0008/0 is now RUNNING
+26/12/08 04:17:09 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.23:45289 with 240.0 MiB RAM, BlockManagerId(driver, 10.244.1.23, 45289, None)
+26/12/08 04:17:09 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.23, 45289, None)
+26/12/08 04:17:09 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.23, 45289, None)
+26/12/08 04:17:09 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261208041708-0008/1 is now RUNNING
+26/12/08 04:17:10 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+[exp] Wrote /tmp/exp_out/skew_evidence.json
+=== BATCH 1 COMPLETE ===
+total 28
+drwxr-xr-x 2 spark spark 4096 Dec  8 04:20 .
+drwxrwxrwt 1 root  root  4096 Dec  8 04:20 ..
+-rw-r--r-- 1 spark spark 1046 Dec  8 04:16 data_scale.json
+-rw-r--r-- 1 spark spark 1432 Dec  8 04:09 json_vs_parquet.json
+-rw-r--r-- 1 spark spark 1523 Dec  8 04:12 partitioning.json
+-rw-r--r-- 1 spark spark 2640 Dec  8 04:17 physical_plan.txt
+-rw-r--r-- 1 spark spark 1378 Dec  8 04:20 skew_evidence.json

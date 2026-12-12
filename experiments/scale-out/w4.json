@@ -1,0 +1,21 @@
+{
+  "experiment": "scale-out",
+  "workers": 4,
+  "timing": {
+    "runs": 3,
+    "times_sec": [
+      138.742,
+      98.996,
+      82.253
+    ],
+    "p50_sec": 98.996,
+    "min_sec": 82.253,
+    "max_sec": 138.742,
+    "worker_seconds": 395.984
+  },
+  "checksum": {
+    "groups": 10220236,
+    "total_events": 75367614,
+    "sum_uniq_actors": 14451564
+  }
+}

@@ -1,0 +1,146 @@
+﻿kubectl : 26/12/11 23:52:29 INFO SparkContext: Running Spark version 3.5.4
+    + CategoryInfo          : NotSpecified: (26/12/11 23:52:...k version 3.5.4:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+26/12/11 23:52:29 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/11 23:52:29 INFO SparkContext: Java version 11.0.25
+26/12/11 23:52:29 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java 
+classes where applicable
+26/12/11 23:52:30 INFO ResourceUtils: ==============================================================
+26/12/11 23:52:30 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/11 23:52:30 INFO ResourceUtils: ==============================================================
+26/12/11 23:52:30 INFO SparkContext: Submitted application: Exp-fault-tolerance-w4
+26/12/11 23:52:30 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, 
+amount: 2, script: , vendor: , memory -> name: memory, amount: 850, script: , vendor: , offHeap -> name: offHeap, 
+amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/11 23:52:30 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/11 23:52:30 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/11 23:52:30 INFO SecurityManager: Changing view acls to: spark
+26/12/11 23:52:30 INFO SecurityManager: Changing modify acls to: spark
+26/12/11 23:52:30 INFO SecurityManager: Changing view acls groups to: 
+26/12/11 23:52:30 INFO SecurityManager: Changing modify acls groups to: 
+26/12/11 23:52:30 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view 
+permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify 
+permissions: EMPTY
+26/12/11 23:52:32 INFO Utils: Successfully started service 'sparkDriver' on port 39993.
+26/12/11 23:52:32 INFO SparkEnv: Registering MapOutputTracker
+26/12/11 23:52:33 INFO SparkEnv: Registering BlockManagerMaster
+26/12/11 23:52:33 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting 
+topology information
+26/12/11 23:52:33 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/11 23:52:33 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/11 23:52:33 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-6cf2610e-4090-4e8c-bf0d-6994c71e6be3
+26/12/11 23:52:33 INFO MemoryStore: MemoryStore started with capacity 240.0 MiB
+26/12/11 23:52:33 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/11 23:52:33 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/11 23:52:34 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/11 23:52:35 INFO StandaloneAppClient$ClientEndpoint: Connecting to master 
+spark://spark-master.bigdata.svc.cluster.local:7077...
+26/12/11 23:52:35 INFO TransportClientFactory: Successfully created connection to 
+spark-master.bigdata.svc.cluster.local/10.96.200.211:7077 after 97 ms (0 ms spent in bootstraps)
+26/12/11 23:52:36 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261211235235-0000
+26/12/11 23:52:36 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' 
+on port 36723.
+26/12/11 23:52:36 INFO NettyBlockTransferService: Server created on 10.244.1.4:36723
+26/12/11 23:52:36 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication 
+policy
+26/12/11 23:52:36 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.244.1.4, 36723, None)
+26/12/11 23:52:36 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.1.4:36723 with 240.0 MiB RAM, 
+BlockManagerId(driver, 10.244.1.4, 36723, None)
+26/12/11 23:52:36 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.244.1.4, 36723, None)
+26/12/11 23:52:36 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.244.1.4, 36723, None)
+26/12/11 23:52:36 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261211235235-0000/0 on 
+worker-20261211235212-10.244.1.11-39365 (10.244.1.11:39365) with 2 core(s)
+26/12/11 23:52:36 INFO StandaloneSchedulerBackend: Granted executor ID app-20261211235235-0000/0 on hostPort 
+10.244.1.11:39365 with 2 core(s), 850.0 MiB RAM
+26/12/11 23:52:36 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261211235235-0000/1 on 
+worker-20261211235212-10.244.1.8-41149 (10.244.1.8:41149) with 2 core(s)
+26/12/11 23:52:36 INFO StandaloneSchedulerBackend: Granted executor ID app-20261211235235-0000/1 on hostPort 
+10.244.1.8:41149 with 2 core(s), 850.0 MiB RAM
+26/12/11 23:52:36 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261211235235-0000/2 on 
+worker-20261211235213-10.244.1.10-40269 (10.244.1.10:40269) with 2 core(s)
+26/12/11 23:52:36 INFO StandaloneSchedulerBackend: Granted executor ID app-20261211235235-0000/2 on hostPort 
+10.244.1.10:40269 with 2 core(s), 850.0 MiB RAM
+26/12/11 23:52:36 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261211235235-0000/3 on 
+worker-20261211235213-10.244.1.9-42265 (10.244.1.9:42265) with 2 core(s)
+26/12/11 23:52:36 INFO StandaloneSchedulerBackend: Granted executor ID app-20261211235235-0000/3 on hostPort 
+10.244.1.9:42265 with 2 core(s), 850.0 MiB RAM
+26/12/11 23:52:37 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261211235235-0000/3 is now RUNNING
+26/12/11 23:52:37 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261211235235-0000/0 is now RUNNING
+26/12/11 23:52:37 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261211235235-0000/1 is now RUNNING
+26/12/11 23:52:37 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261211235235-0000/2 is now RUNNING
+26/12/11 23:52:38 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached 
+minRegisteredResourcesRatio: 0.0
+[exp] Running fault-tolerance with workers=4, runs=1
+26/12/11 23:53:08 ERROR TaskSchedulerImpl: Lost executor 0 on 10.244.1.11: Worker shutting down
+26/12/11 23:54:28 WARN TaskSetManager: Lost task 25.0 in stage 0.0 (TID 25) (10.244.1.8 executor 1): 
+org.apache.iceberg.exceptions.RuntimeIOException: 
+org.apache.iceberg.aws.shaded.org.apache.http.ConnectionClosedException: Premature end of Content-Length delimited 
+message body (expected: 73,124,085; received: 5,839,580)
+	at org.apache.iceberg.parquet.ParquetReader$FileIterator.advance(ParquetReader.java:149)
+	at org.apache.iceberg.parquet.ParquetReader$FileIterator.next(ParquetReader.java:126)
+	at org.apache.iceberg.io.FilterIterator.advance(FilterIterator.java:65)
+	at org.apache.iceberg.io.FilterIterator.hasNext(FilterIterator.java:49)
+	at org.apache.iceberg.spark.source.BaseReader.next(BaseReader.java:137)
+	at org.apache.spark.sql.execution.datasources.v2.PartitionIterator.hasNext(DataSourceRDD.scala:120)
+	at org.apache.spark.sql.execution.datasources.v2.MetricsIterator.hasNext(DataSourceRDD.scala:158)
+	at org.apache.spark.sql.execution.datasources.v2.DataSourceRDD$$anon$1.$anonfun$hasNext$1(DataSourceRDD.scala:63)
+	at 
+org.apache.spark.sql.execution.datasources.v2.DataSourceRDD$$anon$1.$anonfun$hasNext$1$adapted(DataSourceRDD.scala:63)
+	at scala.Option.exists(Option.scala:376)
+	at org.apache.spark.sql.execution.datasources.v2.DataSourceRDD$$anon$1.hasNext(DataSourceRDD.scala:63)
+	at org.apache.spark.sql.execution.datasources.v2.DataSourceRDD$$anon$1.advanceToNextIter(DataSourceRDD.scala:97)
+	at org.apache.spark.sql.execution.datasources.v2.DataSourceRDD$$anon$1.hasNext(DataSourceRDD.scala:63)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithK
+eys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown 
+Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNex
+t(WholeStageCodegenEvaluatorFactory.scala:43)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:140)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.iceberg.aws.shaded.org.apache.http.ConnectionClosedException: Premature end of Content-Length 
+delimited message body (expected: 73,124,085; received: 5,839,580)
+	at 
+org.apache.iceberg.aws.shaded.org.apache.http.impl.io.ContentLengthInputStream.read(ContentLengthInputStream.java:178)
+	at org.apache.iceberg.aws.shaded.org.apache.http.conn.EofSensorInputStream.read(EofSensorInputStream.java:135)
+	at java.base/java.io.FilterInputStream.read(Unknown Source)
+	at java.base/java.io.FilterInputStream.read(Unknown Source)
+	at software.amazon.awssdk.core.io.SdkFilterInputStream.read(SdkFilterInputStream.java:66)
+	at 
+software.amazon.awssdk.core.internal.metrics.BytesReadTrackingInputStream.read(BytesReadTrackingInputStream.java:49)
+	at java.base/java.io.FilterInputStream.read(Unknown Source)
+	at software.amazon.awssdk.core.io.SdkFilterInputStream.read(SdkFilterInputStream.java:66)
+	at org.apache.iceberg.aws.s3.S3InputStream.read(S3InputStream.java:109)
+	at org.apache.iceberg.shaded.org.apache.parquet.io.DelegatingSeekableInputStream.readFully(DelegatingSeekableInputStre
+am.java:102)
+	at org.apache.iceberg.shaded.org.apache.parquet.io.DelegatingSeekableInputStream.readFullyHeapBuffer(DelegatingSeekabl
+eInputStream.java:127)
+	at org.apache.iceberg.shaded.org.apache.parquet.io.DelegatingSeekableInputStream.readFully(DelegatingSeekableInputStre
+am.java:91)
+	at org.apache.iceberg.shaded.org.apache.parquet.hadoop.ParquetFileReader$ConsecutivePartList.readAll(ParquetFileReader
+.java:1850)
+	at 
+org.apache.iceberg.shaded.org.apache.parquet.hadoop.ParquetFileReader.internalReadRowGroup(ParquetFileReader.java:990)
+	at org.apache.iceberg.shaded.org.apache.parquet.hadoop.ParquetFileReader.readNextRowGroup(ParquetFileReader.java:940)
+	at org.apache.iceberg.parquet.ParquetReader$FileIterator.advance(ParquetReader.java:147)
+	... 33 more
+
+    run 1/1: 152.492s
+[exp] Wrote /tmp/exp_out/fault-tolerance_w4.json

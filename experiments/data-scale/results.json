@@ -1,0 +1,54 @@
+{
+  "experiment": "data-scale",
+  "workers": 2,
+  "slices": [
+    {
+      "runs": 3,
+      "times_sec": [
+        15.907,
+        12.892,
+        10.006
+      ],
+      "p50_sec": 12.892,
+      "min_sec": 10.006,
+      "max_sec": 15.907,
+      "worker_seconds": 25.784,
+      "days": 3,
+      "end_date": "2025-01-03",
+      "event_count": 13327678,
+      "active_repos_ge50": 27803
+    },
+    {
+      "runs": 3,
+      "times_sec": [
+        16.902,
+        15.704,
+        14.657
+      ],
+      "p50_sec": 15.704,
+      "min_sec": 14.657,
+      "max_sec": 16.902,
+      "worker_seconds": 31.408,
+      "days": 9,
+      "end_date": "2025-01-09",
+      "event_count": 42928508,
+      "active_repos_ge50": 94164
+    },
+    {
+      "runs": 3,
+      "times_sec": [
+        24.613,
+        21.472,
+        22.33
+      ],
+      "p50_sec": 22.33,
+      "min_sec": 21.472,
+      "max_sec": 24.613,
+      "worker_seconds": 44.66,
+      "days": 15,
+      "end_date": "2025-01-15",
+      "event_count": 75367614,
+      "active_repos_ge50": 175293
+    }
+  ]
+}

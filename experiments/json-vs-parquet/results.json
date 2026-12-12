@@ -1,0 +1,76 @@
+{
+  "experiment": "json-vs-parquet",
+  "date_range": "2025-01-01..2025-01-02",
+  "workers": 2,
+  "q1_event_type_agg": {
+    "raw_json": {
+      "runs": 3,
+      "times_sec": [
+        94.252,
+        55.347,
+        49.644
+      ],
+      "p50_sec": 55.347,
+      "min_sec": 49.644,
+      "max_sec": 94.252,
+      "worker_seconds": 110.694
+    },
+    "iceberg_parquet": {
+      "runs": 3,
+      "times_sec": [
+        18.656,
+        4.446,
+        4.25
+      ],
+      "p50_sec": 4.446,
+      "min_sec": 4.25,
+      "max_sec": 18.656,
+      "worker_seconds": 8.892
+    },
+    "speedup_x": 12.45,
+    "correctness_match": true
+  },
+  "q2_distinct_actors_repos": {
+    "raw_json": {
+      "runs": 3,
+      "times_sec": [
+        66.094,
+        61.113,
+        64.441
+      ],
+      "p50_sec": 64.441,
+      "min_sec": 61.113,
+      "max_sec": 66.094,
+      "worker_seconds": 128.882
+    },
+    "iceberg_parquet": {
+      "runs": 3,
+      "times_sec": [
+        12.853,
+        9.693,
+        10.511
+      ],
+      "p50_sec": 10.511,
+      "min_sec": 9.693,
+      "max_sec": 12.853,
+      "worker_seconds": 21.022
+    },
+    "speedup_x": 6.13,
+    "correctness_match": true,
+    "raw_counts": [
+      8587249,
+      842119,
+      1225065
+    ],
+    "iceberg_counts": [
+      8587249,
+      842119,
+      1225065
+    ]
+  },
+  "iceberg_table_stats": {
+    "file_count": 23,
+    "total_bytes": 2949167812,
+    "total_rows": 75367614
+  }
+}
