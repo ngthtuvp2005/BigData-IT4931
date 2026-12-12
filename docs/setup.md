@@ -195,25 +195,21 @@ kubectl -n bigdata cp experiments/run_batch1.sh "${pod}:/tmp/run_batch1.sh"
 foreach ($w in 1, 2, 4) {
   kubectl -n bigdata scale deployment/spark-worker --replicas=$w
   kubectl -n bigdata rollout status deployment/spark-worker
-  kubectl -n bigdata exec $pod -- sh /tmp/run_one_exp.sh scale-out $w 3
+  kubectl -n bigdata exec $pod -- sh /tmp/run_one_exp.sh scale-out $w 4 1
 }
 ```
 
-### 7.3. Thí nghiệm Fault Tolerance (xóa nóng 1 worker giữa lúc chạy)
+### 7.3. Thí nghiệm Fault Tolerance (xóa nóng 1 worker giữa lúc shuffle)
 
-1. Bật `4` workers và chạy job trên terminal thứ nhất:
-   ```powershell
-   kubectl -n bigdata scale deployment/spark-worker --replicas=4
-   kubectl -n bigdata rollout status deployment/spark-worker
-   kubectl -n bigdata exec $pod -- sh /tmp/run_one_exp.sh fault-tolerance 4 1
-   ```
-2. Đợi khoảng 45-50 giây (khi job đang xử lý stage shuffle), mở terminal thứ hai và xóa nóng 1 pod `spark-worker`:
-   ```powershell
-   $victim = (kubectl -n bigdata get pod -l app=spark-worker -o jsonpath='{.items[0].metadata.name}')
-   kubectl -n bigdata delete pod $victim --grace-period=0 --force
-   kubectl -n bigdata get pods -l app=spark-worker -w
-   ```
-   Kubernetes sẽ tạo pod thay thế sau vài giây; terminal thứ nhất ghi nhận `Lost executor`, tự chạy lại các task bị mất và hoàn tất với cùng checksum như thí nghiệm scale-out.
+Chạy script tự động từ thư mục gốc của repo (cần `kubectl` đã trỏ đúng cụm `kind-bigdata`; trên máy 16 GB hãy scale `trino`/`superset` về `0` trước như ở đầu mục 7):
+
+```powershell
+python experiments/run_fault_tolerance.py --runs 3 --min-stage-id 12
+```
+
+Mỗi lượt, script bật 4 worker, chạy 1 lượt warm-up, chờ dòng `[warmup 1/1]` rồi theo dõi Spark UI REST API (cổng 4040). Chỉ khi `stageId >= 12`, `shuffleReadBytes > 0` và `numActiveTasks > 0`, script mới xóa nóng 1 pod `spark-worker` (`kubectl delete pod --grace-period=0 --force`) và đo thời gian pod thay thế Ready. Log và kết quả được ghi vào `experiments/fault-tolerance/fault_recovery.log` và `results.json`.
+
+Log đúng sẽ có `Lost executor` nằm sau dòng warm-up, kèm `FetchFailedException` hoặc `Lost task ... in stage 12.0`, và checksum khớp với thí nghiệm scale-out. Mỗi lượt mất khoảng 6-7 phút vì Spark phải chờ hết timeout fetch shuffle từ executor đã mất.
 
 ### 7.4. Copy kết quả thí nghiệm ra máy host
 
