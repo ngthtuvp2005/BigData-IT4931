@@ -21,7 +21,7 @@
 2. Số contributor duy nhất, phân bố Push/Issue/PR/Fork và quỹ đạo tăng trưởng repo (`02_contributors_and_activity_patterns.sql`).
 3. Mức độ tập trung contributor và mối quan hệ giữa Issue với Pull Request (`03_contributor_concentration_and_issue_pr.sql`).
 4. Phân bố hoạt động theo thời gian và phát hiện các repo tăng trưởng nhanh bất thường (`04_temporal_and_fast_growing_repos.sql`).
-5. Một chỉ số phát triển cộng đồng do nhóm tự xây dựng và diễn giải (`05_community_health_index.sql` - chỉ số CMHI).
+5. Một chỉ số phát triển cộng đồng do nhóm tự xây dựng và diễn giải (`05_community_health_index.sql` - chỉ số CHI).
 
 ## 4. Các thí nghiệm hệ thống (`experiments/`)
 1. **Raw JSON vs Parquet/Iceberg:** so sánh dung lượng, thông lượng quét và độ trễ truy vấn, đối chiếu khớp kết quả.

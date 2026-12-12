@@ -41,7 +41,7 @@ Tùy dung lượng RAM máy host, chọn một trong hai cấu hình sau trong s
 5. Chờ các dịch vụ sẵn sàng và job khởi tạo bucket hoàn tất trước khi sang bước 3:
    ```powershell
    kubectl -n bigdata rollout status deployment/minio deployment/iceberg-rest deployment/spark-master
-   kubectl -n bigdata wait --for=condition=complete job/minio-init --timeout=120s
+   kubectl -n bigdata wait --for=condition=complete job/minio-init-buckets --timeout=120s
    Invoke-RestMethod http://localhost:8181/v1/config
    ```
    Các cổng mở sẵn trên máy host:
@@ -119,12 +119,13 @@ kubectl -n bigdata rollout status deployment/trino
 Invoke-RestMethod http://localhost:8082/v1/info
 ```
 
-Khi `starting` là `False`, chạy toàn bộ 5 file SQL phân tích:
+Khi `starting` là `False`, chạy toàn bộ 5 file SQL phân tích (thêm `--force` để chạy lại đè các file CSV sẵn có trong repo) rồi khởi tạo 7 bảng tổng hợp tầng Gold phục vụ Dashboard Superset:
 ```powershell
-python sql/run_analytics.py --trino-url http://localhost:8082
+python sql/run_analytics.py --trino-url http://localhost:8082 --force
+python sql/create_gold_tables.py --trino-url http://localhost:8082
 ```
 
-Trino Web UI: `http://localhost:8082`. Kết quả xuất ra 9 file CSV trong `sql/results/`.
+Trino Web UI: `http://localhost:8082`. Kết quả CSV lưu tại `sql/results/` và 7 bảng `iceberg.gharchive.gold_*` sẵn sàng cho bước import Dashboard ở mục 6.
 
 ## 6. Triển khai Apache Superset
 

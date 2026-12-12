@@ -8,7 +8,7 @@
   - 360/360 file `.json.gz`, không thiếu file nào.
   - Tổng dung lượng: 30.557 GiB (thấp nhất ngày `2025-01-01` là 1.51 GiB, các ngày thường dao động 2.1-2.4 GiB).
 - **Tầng Curated (MinIO `gharchive-warehouse`, Iceberg/Parquet nén Snappy):**
-  - Tổng số bản ghi trong `events_core`: 75,367,614 sự kiện trên 6,112,831 repository.
+  - Tổng số bản ghi trong `events_core`: 75,367,614 sự kiện trên 6,034,522 `repo_id` duy nhất (6,112,831 cặp `(repo_id, repo_name)` do 78,309 trường hợp đổi tên hoặc chuyển tổ chức trong 15 ngày).
   - Dung lượng `events_core`: 2.75 GiB Parquet (`2,949,167,812` bytes, 23 file; tương đương 2.95 GB theo hệ thập phân) - giảm 91.0% (11.1 lần) so với tầng raw `.json.gz`.
   - Tổng dung lượng cả 4 bảng trên đĩa MinIO: 4.10 GB (`events_core` 2.94 GB, `push_events` 1.04 GB, `pr_events` 0.10 GB, `issue_events` 0.02 GB; tương đương 3.82 GiB) - giảm 87.5% (8.0 lần theo GiB; 7.5 lần nếu so trực tiếp số đo GB/GiB) do lược bỏ các URL/text dài trong `payload` và lưu theo cột.
 
@@ -21,4 +21,4 @@
 | Dòng JSON hỏng (`_corrupt_record`) | 0 dòng lỗi trên 75.37 triệu bản ghi | Đọc ở chế độ `PERMISSIVE`, tách bản ghi lỗi ra đếm và loại trước khi ghi. |
 | Thiếu trường bắt buộc (`id`, `type`, `created_at`) | 0 bản ghi thiếu | Lọc `IS NOT NULL` và kiểm tra chuyển đổi `TIMESTAMP` hợp lệ. |
 | Trường `org` bị `NULL` | 84.27% (đo trên mẫu 1 giờ `2025-01-01-12.json.gz`) | Do repo cá nhân không thuộc tổ chức; giữ nguyên `NULL`. |
-| Skew do bot/tự động hóa | Repo nhiều nhất (`frdpzk2/ppub`) có 479,024 sự kiện, gấp 159,675 lần trung vị (3 sự kiện) | Giữ nguyên ở tầng dữ liệu để phản ánh đúng dữ liệu gốc; lọc nhiễu bot ở tầng truy vấn khi tính chỉ số cộng đồng CMHI. |
+| Skew do bot/tự động hóa | Repo nhiều nhất (`frdpzk2/ppub`) có 479,024 sự kiện, gấp 159,675 lần trung vị (3 sự kiện) | Giữ nguyên ở tầng dữ liệu để phản ánh đúng dữ liệu gốc; lọc `WatchEvent`/`ForkEvent` ở tầng truy vấn khi tính chỉ số cộng đồng CHI. |
