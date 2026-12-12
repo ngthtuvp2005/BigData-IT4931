@@ -12,8 +12,14 @@
    ```
 3. Bấm **Test Connection** rồi bấm **Connect**.
 
-## 3. Các biểu đồ chính
-Mở **SQL -> SQL Lab**, chạy các file trong thư mục `sql/` rồi tạo biểu đồ và gom vào dashboard `GH Archive Open-Source Ecosystem`:
+## 3. Khôi phục nhanh từ bản export
+Nhóm đã xuất sẵn toàn bộ cấu hình kết nối Trino, 7 dataset và 7 biểu đồ trong tệp `dashboard/gharchive_superset_dashboard.zip`:
+1. Vào **Dashboards -> biểu tượng Import (mũi tên lên)** ở góc phải trên.
+2. Chọn tệp `dashboard/gharchive_superset_dashboard.zip` rồi bấm **Import**.
+3. Mở dashboard **GH Archive Open-Source Ecosystem** (`/superset/dashboard/gharchive-oss-ecosystem/`).
+
+## 4. Các biểu đồ chính
+Nếu muốn dựng thủ công trong **SQL -> SQL Lab**, chạy các file trong thư mục `sql/` rồi tạo biểu đồ và gom vào dashboard `GH Archive Open-Source Ecosystem`:
 
 1. `sql/01_event_volume_and_active_repos.sql`: biểu đồ cột số sự kiện theo `event_type` và biểu đồ đường số sự kiện, số repo hoạt động theo `event_date`.
 2. `sql/02_contributors_and_activity_patterns.sql`: biểu đồ cột xếp chồng Top 20 repo theo `unique_contributors` tách theo `Push / PR / Issue / Fork / Watch`, kèm biểu đồ đường quỹ đạo tăng trưởng (`cumulative_events`) theo `event_date`.
