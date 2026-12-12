@@ -1,0 +1,16 @@
+event_type,event_count,pct_share,distinct_repos,distinct_actors
+PushEvent,50683079,67.2,3687635,2095395
+CreateEvent,7813679,10.4,3101317,1562877
+PullRequestEvent,4472869,5.9,579331,426391
+WatchEvent,3066922,4.1,851220,1022267
+IssueCommentEvent,2697686,3.6,298898,328704
+DeleteEvent,1756515,2.3,379551,217048
+PullRequestReviewEvent,1316774,1.7,115859,143554
+IssuesEvent,1116647,1.5,189804,268026
+PullRequestReviewCommentEvent,801572,1.1,50012,85344
+ForkEvent,691093,0.9,289721,399700
+ReleaseEvent,415892,0.6,116841,60677
+PublicEvent,228849,0.3,219506,184395
+MemberEvent,177853,0.2,131725,90584
+GollumEvent,80062,0.1,10872,10881
+CommitCommentEvent,48122,0.1,10608,8616
