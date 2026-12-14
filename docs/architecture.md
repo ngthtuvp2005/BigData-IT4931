@@ -30,7 +30,7 @@ Toàn bộ các thành phần (MinIO, Iceberg REST Catalog, Spark, Trino, Supers
 | Định dạng bảng | Parquet + Apache Iceberg | Parquet lưu theo cột giúp đọc nhanh và nén tốt; Iceberg quản lý metadata, hỗ trợ ghi đè nguyên tử theo partition và mở rộng schema sau này. |
 | Catalog | Iceberg REST Catalog (SQLite) | Nhẹ hơn Hive Metastore (giới hạn 512 MiB RAM trong `infra/02-iceberg-rest.yaml`), cấu hình gọn, dùng chung được giữa Spark 3.5.4 và Trino 464. |
 | Mô hình dữ liệu | Bảng chung `events_core` + bảng riêng cho Push/PR/Issue | Tránh gom hết trường của 15 loại event vào 1 bảng gây nhiều cột NULL, đồng thời vẫn tổng hợp nhanh trên toàn bộ sự kiện. |
-| Partition | Chính: `event_date`; đối chiếu: `(event_date, event_type)` | `PushEvent` chiếm 67.2% toàn bộ dữ liệu trong khi nhiều loại sự kiện khác dưới 1%, nên chia theo `event_date` kết hợp `coalesce(4)` tránh sinh quá nhiều file nhỏ. |
+| Partition | Chính: `event_date`; đối chiếu: `(event_date, event_type)` | `PushEvent` chiếm 67.2% toàn bộ dữ liệu trong khi nhiều loại sự kiện khác dưới 1%, nên chỉ chia theo `event_date`; Iceberg tự gom dữ liệu cùng ngày khi ghi nên không sinh nhiều file nhỏ. |
 
 ## 4. Hạn chế của môi trường triển khai
 - Cụm chỉ có 1 control-plane và 1 worker do chạy trên laptop 16 GB RAM, nên chưa có HA ở mức node; các thí nghiệm chịu lỗi tập trung ở mức pod/executor của Spark và Kubernetes.

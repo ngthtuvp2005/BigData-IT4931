@@ -359,7 +359,7 @@ Từ kết quả khảo sát schema, nhóm lựa chọn mô hình \textbf{bảng
     \item Đọc tệp \texttt{.json.gz} bằng schema khai báo tường minh (\texttt{RAW\_SCHEMA}) ở chế độ \texttt{PERMISSIVE} kèm cột \texttt{\_corrupt\_record} để tách và đếm các bản ghi JSON lỗi mà không làm dừng job.
     \item Trong cùng một lượt đọc, trích xuất sẵn các trường cần thiết từ chuỗi JSON \texttt{payload} cho ba loại sự kiện Push/PR/Issue bằng \texttt{from\_json()}, sau đó loại bỏ chuỗi \texttt{payload} gốc trước khi lưu tạm bằng \texttt{persist(StorageLevel.DISK\_ONLY)}. Cách này giảm mạnh áp lực JVM heap của executor và chỉ phải giải nén tệp \texttt{.json.gz} một lần duy nhất cho cả 4 bảng đầu ra.
     \item Lọc bản ghi hợp lệ (\texttt{id}, \texttt{type}, \texttt{created\_at} không rỗng), chuyển đổi \texttt{created\_at} sang \texttt{TIMESTAMP} (UTC) và tách \texttt{event\_date}, \texttt{event\_hour}.
-    \item Gom dữ liệu bằng \texttt{coalesce(4)} (tránh shuffle không cần thiết trên bước ghi) và ghi vào Iceberg bằng \texttt{overwritePartitions()} ở chế độ \texttt{partitionOverwriteMode=dynamic}, bảo đảm chạy lại bất kỳ ngày nào cũng không phát sinh dữ liệu trùng.
+    \item Giảm số phần dữ liệu bằng \texttt{coalesce(4)} rồi ghi vào Iceberg. Với bảng có phân vùng, Iceberg 1.6.1 mặc định shuffle theo \texttt{event\_date} trước khi ghi để gom dữ liệu cùng ngày, nên \texttt{events\_core} chỉ có 23 tệp cho 15 ngày. Dữ liệu được ghi bằng \texttt{overwritePartitions()} ở chế độ \texttt{partitionOverwriteMode=dynamic}, bảo đảm chạy lại bất kỳ ngày nào cũng không phát sinh dữ liệu trùng.
 \end{enumerate}
 
 \section{Đánh giá chất lượng dữ liệu}

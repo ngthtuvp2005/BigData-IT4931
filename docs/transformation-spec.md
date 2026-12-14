@@ -24,5 +24,5 @@ Cách tách này giúp bảng `events_core` gọn nhẹ, không mang theo chuỗ
 5. Ghi ra Iceberg bằng `overwritePartitions()` với `partitionOverwriteMode=dynamic` để chạy lại cùng một ngày không tạo bản ghi trùng.
 
 ## 3. Phân vùng lưu trữ
-- Bảng chính (`events_core`) partition theo `event_date` và gom file bằng `coalesce(4)` để tránh shuffle khi ghi và không tạo nhiều file nhỏ.
+- Bảng chính (`events_core`) partition theo `event_date`. Trước khi ghi, `coalesce(4)` giảm số phần dữ liệu; sau đó Iceberg 1.6.1 (chế độ phân phối mặc định `hash` của bảng có partition) tự shuffle theo `event_date`, và bước này quyết định số file nên mỗi ngày chỉ sinh 1 đến vài file.
 - Bảng đối chiếu (`events_core_by_type`) partition theo `(event_date, event_type)` giúp lọc nhanh hơn khi truy vấn đúng 1 loại sự kiện, nhưng tạo ra số file lớn hơn nhiều lần và kích thước file lệch mạnh giữa các loại event. Kết quả đo cụ thể xem tại `experiments/SUMMARY.md`.
