@@ -25,10 +25,13 @@
 
 ## 3. Ghi nhận bất thường lưu lượng ngày `2025-01-11`
 
-Trong 15 ngày dữ liệu, Thứ Bảy `2025-01-11` đạt đỉnh **5,762,897 sự kiện** dù là ngày cuối tuần, cao hơn rõ rệt so với Thứ Bảy tuần trước `2025-01-04` (**4,193,971 sự kiện**) trong khi số repo hoạt động vẫn ở mức cuối tuần (~735 nghìn so với 917–950 nghìn ngày thường). Kết quả truy vấn đối chiếu hai ngày trên bảng `events_core` cho thấy:
+Trong 15 ngày dữ liệu, Thứ Bảy `2025-01-11` đạt đỉnh **5,762,897 sự kiện** dù là ngày cuối tuần, cao hơn rõ rệt so với Thứ Bảy tuần trước `2025-01-04` (**4,185,463 sự kiện**) trong khi số repo hoạt động vẫn ở mức cuối tuần (~699 nghìn so với 917–950 nghìn ngày thường). Kết quả truy vấn đối chiếu hai ngày trên bảng `events_core` cho thấy:
 
 - **Tăng cục bộ ở `PushEvent`:** `PushEvent` tăng **+1,608,714** sự kiện (từ 2.94 triệu ngày `04/01` lên 4.54 triệu ngày `11/01`), trong khi 14 loại sự kiện còn lại gần như giữ nguyên.
 - **Nguồn phát sinh:** Riêng tài khoản `github-actions[bot]` tạo **2,622,145** `PushEvent` (chiếm **57.7%** tổng `PushEvent` ngày `11/01`).
 - **Cụm repo gây đột biến:** Top 10 repo có nhiều sự kiện nhất ngày `11/01` đều thuộc nhóm repo tự sinh tên (`gouldstefan/*`, `haydenta1999/*`, `asatyrdia/*`, mỗi repo khoảng 68k–82k lượt Push), chạy bùng phát từ **04:00 đến 21:00 UTC** rồi dừng đột ngột lúc **22:00 UTC**.
 - **Kết luận xử lý:** Hiện tượng ngày `11/01` là một đợt bùng phát bot/CI cục bộ chứ không phải quy luật tăng hoạt động cuối tuần; dữ liệu vẫn được giữ nguyên ở tầng Silver để bảo toàn tính trung thực của GH Archive và được ghi chú riêng khi diễn giải xu hướng ngày.
 
+## 4. Giờ dữ liệu thiếu từ nguồn ngày `2025-01-07`
+
+Tệp gốc `2025-01-07-15.json.gz` trên GH Archive chỉ 26 MB và `2025-01-07-14.json.gz` chỉ 76 MB, trong khi cùng giờ ngày `08/01` và `14/01` đều khoảng 138-142 MB. Tệp vẫn hợp lệ nên được giữ nguyên, nhưng ô Thứ Ba 14:00-15:00 UTC trên heatmap thấp bất thường là do nguồn dữ liệu, không phải do hoạt động giảm.

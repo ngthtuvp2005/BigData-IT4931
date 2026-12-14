@@ -76,4 +76,4 @@ Từ [physical_plan.txt](execution-plan/physical_plan.txt) và [skew_evidence.js
 | Stage 2 | Đọc `Exchange (4)` + `HashAggregate (5)/(6)` (AQE) | 9 | `529.2 MB` / `182.5 MB` | 13.64s | 21.92s | **1.61x** |
 | Stage 5 | Đọc `Exchange (7)` + `HashAggregate (8)` (AQE) | 5 | `182.5 MB` / 0 | 17.69s | 18.12s | **1.02x** |
 
-Chi phí lớn nhất thực tế nằm ở **Stage 0** (`299.6s` tổng executor time, `max/P50 = 4.16x` do kích thước các file Parquet giữa các ngày không đều từ 46 MB đến 210 MB) và lượng dữ liệu shuffle `529.2 MB` qua `Exchange (4)`, trong khi `Stage 5` (`Exchange (7)`) phân bổ tải gần như đều tuyệt đối (`44.7–45.6 MB/task`, `max/P50 = 1.02x`).
+Chi phí lớn nhất thực tế nằm ở **Stage 0** (`299.6s` tổng executor time, `max/P50 = 4.16x`, chủ yếu do khởi động nguội vì phép đo này không có warm-up: ở scale-out cùng 2 worker, tỷ lệ này là 4.26x ở lượt warm-up nhưng chỉ 1.44-1.81x ở 4 lượt sau) và lượng dữ liệu shuffle `529.2 MB` qua `Exchange (4)`, trong khi `Stage 5` (`Exchange (7)`) phân bổ tải gần như đều (`44.7–45.6 MB/task`, `max/P50 = 1.02x`).

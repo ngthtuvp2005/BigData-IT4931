@@ -14,7 +14,7 @@ Tùy dung lượng RAM máy host, chọn một trong hai cấu hình sau trong s
 |---|---|---|
 | `.wslconfig` (Windows) | `memory=11GB`, `processors=12`, `swap=4GB` | `memory=24GB`, `processors=16`, `swap=4GB` |
 | Chế độ chạy dịch vụ | Chạy luân phiên: tắt `spark-worker` khi dùng Trino/Superset và ngược lại | Có thể bật song song cả Spark, Trino và Superset |
-| Cấu hình `infra/03-spark.yaml` | Giữ nguyên mặc định (`--cores 2 --memory 1g`, limit `1600Mi`) | Có thể tăng mỗi worker lên `--cores 4 --memory 2g`, limit `2560Mi` |
+| Cấu hình `infra/03-spark.yaml` | Giữ nguyên mặc định (`--cores 2 --memory 1200m`, limit `1900Mi`) | Có thể tăng mỗi worker lên `--cores 4 --memory 2g`, limit `2560Mi` |
 | Cấu hình `infra/04-trino.yaml` | Giữ nguyên mặc định (`-Xmx2400M`, `query.max-memory-per-node=1600MB`, limit `3400Mi`) | Có thể tăng lên `-Xmx4G`, `query.max-memory-per-node=3GB`, limit `5Gi` |
 | Spark ETL 15 ngày | Chia làm 2 lượt (6 ngày đầu kèm `--also-write-by-type`, 9 ngày sau bỏ cờ này) | Có thể chạy gộp hoặc tách 2 lượt giống Option A để giữ đúng 6 ngày đối chiếu |
 
@@ -144,7 +144,7 @@ Invoke-RestMethod http://localhost:8088/health
 Mở `http://localhost:8088` (`admin` / `admin123`), kết nối tới Trino bằng URI:
 `trino://bigdata@trino.bigdata.svc.cluster.local:8080/iceberg/gharchive`
 
-Chi tiết 5 biểu đồ cần tạo xem tại [dashboard/README.md](../dashboard/README.md).
+Chi tiết 7 biểu đồ cần tạo xem tại [dashboard/README.md](../dashboard/README.md).
 
 ## 7. Chạy 6 thí nghiệm hệ thống trên Spark
 
@@ -164,7 +164,7 @@ kubectl -n bigdata cp experiments/run_batch1.sh "${pod}:/tmp/run_batch1.sh"
 
 ### 7.1. Bốn thí nghiệm đầu (`json-vs-parquet`, `partitioning`, `data-scale`, `execution-plan`)
 
-- **Option A (16 GB RAM, khớp mặc định worker `1g / 2 cores`):** chạy từng thí nghiệm với `2` workers:
+- **Option A (16 GB RAM, khớp mặc định worker `1200m / 2 cores`):** chạy từng thí nghiệm với `2` workers:
   ```powershell
   kubectl -n bigdata scale deployment/spark-worker --replicas=2
   kubectl -n bigdata rollout status deployment/spark-worker
